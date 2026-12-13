@@ -1,0 +1,33 @@
+{
+  "description": "课务管家：教师课程管理工具",
+  "miniprogramRoot": "./",
+  "projectname": "课务管家",
+  "appid": "touristappid",
+  "cloudfunctionRoot": "cloudfunctions/",
+  "packNpmManually": true,
+  "packNpmRelationList": [
+    {
+      "packageJsonPath": "./package.json",
+      "miniprogramNpmDistDir": "./miniprogram/"
+    }
+  ],
+  "setting": {
+    "urlCheck": true,
+    "es6": true,
+    "enhance": true,
+    "postcss": true,
+    "minified": false,
+    "compileWorklet": false,
+    "lazyloadPlaceholderEnable": false,
+    "useCompilerModule": true,
+    "condition": {},
+    "coverView": true,
+    "showShadowRootInWxmlPanel": true
+  },
+  "compileType": "miniprogram",
+  "libVersion": "3.6.5",
+  "packOptions": {
+    "ignore": [],
+    "include": []
+  }
+}

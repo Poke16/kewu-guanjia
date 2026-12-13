@@ -1,0 +1,23 @@
+# 依赖
+node_modules/
+
+# 微信开发者工具本地配置
+project.private.config.json
+
+# 系统与日志
+.DS_Store
+*.log
+
+# 云函数本地依赖（云端安装依赖，不提交）
+cloudfunctions/*/node_modules/
+
+# 编辑器与本地环境
+.vscode/
+.idea/
+.env*
+
+# 构建产物
+*.miniprogram
+
+
+_intake/

@@ -1,0 +1,6 @@
+{
+  "desc": "课务管家页面索引",
+  "rules": [
+    { "action": "allow", "page": "*" }
+  ]
+}

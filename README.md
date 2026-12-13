@@ -17,11 +17,20 @@
 - **试听管理**：试听学生单独登记，跟进后一键转为正式学生
 - **实用小工具**：把课程同步到手机日历、生成明日课程消息、数据备份导出与恢复导入
 
-## 截图
+## 界面预览
 
-| 首页 | 学生档案 | 排课 |
-| --- | --- | --- |
-| （截图待补充） | （截图待补充） | （截图待补充） |
+<table>
+<tr>
+<td align="center"><img src="docs/images/preview-home.png" width="220" alt="首页"><br><strong>首页</strong><br>今日课程、补课待办与明日课程一屏呈现，打开即知当天安排。</td>
+<td align="center"><img src="docs/images/preview-students.png" width="220" alt="学生信息"><br><strong>学生信息</strong><br>在读与归档分区管理，剩余课时与目标分数一目了然，另有试听管理。</td>
+<td align="center"><img src="docs/images/preview-schedule.png" width="220" alt="排课日历"><br><strong>排课日历</strong><br>月历与列表双视图排课，确认上课、请假、删除均可一键处理。</td>
+</tr>
+<tr>
+<td align="center"><img src="docs/images/preview-lesson-flow.png" width="220" alt="上课流程"><br><strong>上课流程</strong><br>考勤、作业、反馈三步走完一节课，确认上课后自动消课并计入收入。</td>
+<td align="center"><img src="docs/images/preview-income.png" width="220" alt="收入"><br><strong>收入</strong><br>本月总收入、近 7 日收入趋势与逐笔记录，收款状态清清楚楚。</td>
+<td align="center"><img src="docs/images/preview-profile.png" width="220" alt="我的"><br><strong>我的</strong><br>教学管理入口汇总：工具箱、课程记录、补课待办与备份设置。</td>
+</tr>
+</table>
 
 ## 快速开始
 

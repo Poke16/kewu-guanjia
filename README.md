@@ -103,4 +103,6 @@ docs/                          使用指南等文档
 
 如果这个小程序帮你省了时间，欢迎赞赏支持后续开发。
 
-赞赏码位置（待添加：维护者补充收款码图片后放在这里）
+| <img src="docs/images/wechat-pay.jpg" width="260" alt="微信支付"> | <img src="docs/images/alipay.jpg" width="260" alt="支付宝"> |
+| --- | --- |
+| 微信支付 | 支付宝 |

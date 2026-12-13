@@ -1,0 +1,88 @@
+<view class="page">
+  <view class="heading">课程记录</view>
+  <view class="muted subtitle">每一堂课程，都是成长的印记</view>
+  <view class="tabs-safe">
+    <t-tabs theme="tag" value="{{filter}}" bind:change="chooseFilter">
+      <t-tab-panel label="今天" value="today" />
+      <t-tab-panel label="本周" value="week" />
+      <t-tab-panel label="本月" value="month" />
+      <t-tab-panel label="全部" value="all" />
+      <t-tab-panel label="日期" value="custom" />
+    </t-tabs>
+  </view>
+  <t-cell-group wx:if="{{showDates}}" t-class="date-range card" theme="card">
+    <td-picker value="{{from}}" end="{{to}}" bind:change="chooseFrom" mode="date" format="YYYY-MM-DD"><view>{{from}}　›</view></td-picker><text>至</text>
+    <td-picker value="{{to}}" start="{{from}}" bind:change="chooseTo" mode="date" format="YYYY-MM-DD"><view>{{to}}　›</view></td-picker>
+  </t-cell-group>
+  <view class="totals">共 {{lessons.length}} 节{{subject ? subject + '课' : '课程'}} <text>合计 ¥{{total}}</text></view>
+  <view wx:for="{{lessons}}" wx:key="id" class="record-wrap">
+    <t-swipe-cell id="record-swipe-{{item.id}}" t-class="record-swipe">
+      <t-cell-group t-class="card" theme="card">
+        <view class="record-main">
+          <view class="record-header"><view class="student">{{item.studentName}} <t-tag wx:if="{{subject}}" t-class="pill" theme="primary" variant="light" shape="round" size="small">{{subject}}</t-tag></view><t-tag theme="{{item.status === 'paid' ? 'success' : 'warning'}}" variant="light" size="small">{{item.statusLabel}}</t-tag></view>
+          <view class="topic">{{item.topic}}</view>
+          <view wx:if="{{item.makeupForLeaveId}}" class="makeup-line"><text class="makeup-label">补课</text><text class="makeup-source">{{item.makeupLabel}}</text></view>
+          <view class="record-meta"><text>{{item.date}}　{{item.time}}</text><text class="money">¥{{item.amount}}</text></view>
+          <view class="record-actions"><t-button t-class="action-btn action-primary" data-id="{{item.id}}" bind:tap="openFeedback" theme="primary">课后反馈</t-button><t-button t-class="action-btn" data-id="{{item.id}}" bind:tap="markLessonLeave" theme="default" variant="outline">请假</t-button><view class="homework-group"><t-tag t-class="homework-status" theme="primary" variant="light" size="small">{{item.homeworkDone === 'done' ? '作业：已完成' : item.homeworkDone === 'todo' ? '作业：未完成' : '作业：未布置'}}</t-tag><t-button t-class="action-btn" data-id="{{item.id}}" data-status="done" bind:tap="markHomework" theme="default" variant="outline">已完成</t-button><t-button t-class="action-btn" data-id="{{item.id}}" data-status="todo" bind:tap="markHomework" theme="default" variant="outline">未完成</t-button></view><text class="swipe-hint">左滑管理</text></view>
+        </view>
+      </t-cell-group>
+      <view slot="right" class="swipe-actions">
+        <t-button t-class="swipe-action swipe-action-edit" size="extra-small" data-id="{{item.id}}" bind:tap="editLesson" theme="primary">编辑</t-button>
+        <t-button t-class="swipe-action swipe-action-delete" size="extra-small" data-id="{{item.id}}" bind:tap="deleteLesson" theme="default">移入回收站</t-button>
+      </view>
+    </t-swipe-cell>
+  </view>
+  <t-empty wx:if="{{!lessons.length}}" t-class="empty" description="这个时间范围还没有课程记录，上完课确认后会出现在这里" />
+  <t-popup visible="{{showEdit}}" placement="bottom" bind:visible-change="closeEdit"><view class="sheet" catchtap="noop">
+    <view class="sheet-title">编辑课程记录 <t-icon name="close" size="48rpx" bind:tap="closeEdit" /></view>
+    <view class="form-row"><text>课程金额</text><t-input type="digit" value="{{editAmount}}" bind:change="inputAmount" align="right" t-class="form-control" t-class-input="form-input" /></view>
+    <view class="form-row"><text>结算状态</text><td-picker range="{{statuses}}" value="{{editStatusIndex}}" bind:change="chooseStatus" mode="selector"><view class="form-picker-value">{{statuses[editStatusIndex]}}　›</view></td-picker></view>
+    <t-button t-class="button-primary submit" bind:tap="saveEdit" theme="primary">保存</t-button>
+  </view></t-popup>
+  <t-popup visible="{{showLeave}}" placement="bottom" bind:visible-change="closeLeave"><view class="sheet" catchtap="noop">
+    <view class="sheet-title">请假处理 <t-icon name="close" size="48rpx" bind:tap="closeLeave" /></view>
+    <view class="tabs-safe">
+      <t-tabs theme="tag" value="{{leaveMethod}}" bind:change="chooseLeaveMethod">
+        <t-tab-panel label="顺延补课" value="makeup" />
+        <t-tab-panel label="退费" value="refund" />
+        <t-tab-panel label="取消不补" value="cancel" />
+      </t-tabs>
+    </view>
+    <view class="form-row"><text>请假原因</text><t-input value="{{leaveReason}}" bind:change="inputLeaveReason" placeholder-class="ph" placeholder="可选" align="right" t-class="form-control" t-class-input="form-input" /></view>
+    <block wx:if="{{leaveMethod === 'makeup'}}">
+      <view class="form-row"><text>补课日期</text><td-picker value="{{makeupDate}}" bind:change="chooseMakeupDate" mode="date" format="YYYY-MM-DD"><view class="form-picker-value">{{makeupDate || '请选择'}}　›</view></td-picker></view>
+      <view class="leave-shortcuts"><t-button t-class="shortcut-button" bind:tap="chooseOneWeek" theme="default" variant="outline">一周后</t-button><view>下学期再补 <t-switch value="{{nextTermMakeup}}" bind:change="chooseNextTerm"  /></view></view>
+    </block>
+    <view wx:if="{{leaveMethod === 'refund'}}" class="form-row"><text>退款金额</text><t-input type="digit" value="{{refundAmount}}" bind:change="inputRefundAmount" placeholder-class="ph" placeholder="请输入金额" align="right" t-class="form-control" t-class-input="form-input" /></view>
+    <t-button t-class="button-primary submit" bind:tap="submitLeave" theme="primary">确认请假</t-button>
+  </view></t-popup>
+  <t-popup visible="{{showFeedback}}" placement="bottom" bind:visible-change="closeFeedback"><view class="sheet" catchtap="noop">
+    <view class="sheet-title">课后反馈 <t-icon name="close" size="48rpx" bind:tap="closeFeedback" /></view>
+  <t-button t-class="comment-picker" theme="primary" variant="text" bind:tap="openSentencePicker">选句子 ∨</t-button>
+    <t-textarea t-class="feedback-input" t-class-textarea="feedback-input-field" value="{{feedbackText}}" bind:change="inputFeedback" maxlength="-1"  />
+    <t-button t-class="button-primary submit" bind:tap="saveFeedback" theme="primary">保存并复制</t-button>
+      <t-button t-class="button-plain submit" bind:tap="generateFeedbackImage" theme="default" variant="outline">反馈图片</t-button>
+      <image wx:if="{{feedbackImage}}" src="{{feedbackImage}}" mode="widthFix" class="feedback-image" />
+  <t-button wx:if="{{feedbackImage}}" t-class="button-primary submit" bind:tap="shareFeedbackImage" theme="primary">分享给家长</t-button>
+      <t-button wx:if="{{feedbackImage}}" t-class="button-plain submit" bind:tap="saveFeedbackImage" theme="default" variant="outline">保存到相册</t-button>
+  </view></t-popup>
+  <t-popup visible="{{showSentencePicker}}" placement="bottom" bind:visible-change="closeSentencePicker"><view class="sheet sentence-sheet" catchtap="noop">
+    <view class="sheet-title">选句子 <t-icon name="close" size="48rpx" bind:tap="closeSentencePicker" /></view>
+    <view class="sentence-groups">
+      <block wx:for="{{sentenceGroups}}" wx:key="group">
+        <t-check-tag checked="{{sentenceGroupIndex === index}}" data-index="{{index}}" bind:change="chooseSentenceGroup" shape="round" content="{{item.group}}"></t-check-tag>
+      </block>
+    </view>
+    <scroll-view class="sentence-list" scroll-y="true">
+      <block wx:for="{{sentenceGroups[sentenceGroupIndex].items}}" wx:key="id">
+        <t-cell t-class="sentence-item" title="{{item.text}}" data-id="{{item.id}}" bind:click="chooseSentence" />
+      </block>
+    </scroll-view>
+    <view class="sentence-tip">点一句就填进反馈里，可以连续选多句，选完点右上角 × 回去接着改</view>
+    <t-button t-class="button-primary submit" bind:tap="closeSentencePicker" theme="primary">选好了</t-button>
+  </view></t-popup>
+  <t-dialog id="t-dialog" visible="{{dialogVisible}}" title="{{dialogTitle}}" content="{{dialogContent}}" confirm-btn="{{dialogConfirmBtn}}" cancel-btn="{{dialogCancelBtn}}" bind:confirm="onDialogConfirm" bind:cancel="onDialogCancel" />
+  <t-toast id="t-toast" />
+</view>
+
+<canvas canvas-id="feedbackCanvas" style="width:750px;height:1000px;position:absolute;left:-9999px;top:0;" />

@@ -1,0 +1,18 @@
+<view class="page">
+  <t-cell-group t-class="profile card" theme="card">
+    <view class="profile-info"><view class="teacher-name">{{teacherName}}</view><view class="muted">{{profileSubtitle}}</view></view>
+    <view class="profile-more">›</view>
+  </t-cell-group>
+  <t-cell-group t-class="quick-stats card" theme="card">
+    <view><text>{{studentCount}}</text><label>在读学生</label></view>
+    <view><text>{{lessonCount}}</text><label>课程记录</label></view>
+  </t-cell-group>
+  <view class="section-title"><text>教学管理</text></view>
+  <t-cell-group t-class="menu-card card" theme="card">
+    <t-cell title="工具箱" description="课表同步、课前提醒与常用工具" arrow bind:click="openToolbox"><t-icon slot="left-icon" t-class="menu-icon" name="tools" size="48rpx" /></t-cell>
+    <t-cell title="课程记录" description="查看课程与课后反馈" arrow bind:click="openRecords"><t-icon slot="left-icon" t-class="menu-icon" name="file-paste" size="48rpx" /></t-cell>
+    <t-cell title="补课待办" description="近期待补与下学期待补" arrow bind:click="openMakeupTodos"><t-icon slot="left-icon" t-class="menu-icon" name="calendar-event" size="48rpx" /></t-cell>
+    <t-cell title="备份与设置" description="数据备份与云开发设置" arrow bind:click="openSettings"><t-icon slot="left-icon" t-class="menu-icon" name="setting" size="48rpx" /></t-cell>
+  </t-cell-group>
+  <view class="footer">课务管家 · 让教学更轻松</view>
+</view>

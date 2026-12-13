@@ -1,0 +1,20 @@
+<view class="page">
+  <view class="heading">{{isEdit ? '编辑学生' : '新增学生'}}</view>
+  <view class="muted subtitle">{{subject ? subject + '学习档案' : '学习档案'}}</view>
+  <t-cell-group t-class="card form" theme="card">
+    <view class="form-row"><text>学生姓名</text><t-input data-field="name" value="{{name}}" bind:change="input" placeholder-class="ph" placeholder="请输入姓名" align="right" t-class="form-control" t-class-input="form-input" /></view>
+    <view class="form-row"><text>年级</text><td-picker range="{{gradeOptions}}" value="{{gradeIndex}}" bind:change="chooseGrade" mode="selector"><view class="grade-value">{{grade || '请选择年级'}}</view></td-picker></view>
+    <view class="form-row"><text>联系电话</text><t-input data-field="phone" value="{{phone}}" bind:change="input" placeholder-class="ph" placeholder="选填" align="right" t-class="form-control" t-class-input="form-input" /></view>
+    <view class="form-row"><text>家庭地址</text><t-input data-field="address" value="{{address}}" bind:change="input" placeholder-class="ph" placeholder="选填" align="right" t-class="form-control" t-class-input="form-input" /></view>
+    <view class="form-row"><text>{{subject ? subject + '目标分' : '目标分'}}</text><t-input type="number" data-field="goal" value="{{goal}}" bind:change="input" placeholder-class="ph" placeholder="选填" align="right" t-class="form-control" t-class-input="form-input" /></view>
+    <view class="form-row"><text>总课次</text><view class="form-choice"><t-input type="number" data-field="totalLessons" value="{{totalLessons}}" bind:change="input" placeholder-class="ph" placeholder="请输入课次" align="right" t-class="form-control" t-class-input="form-input" /><td-picker range="{{lessonCountOptions}}" value="{{lessonCountIndex}}" bind:change="chooseLessonCount" mode="selector"><view class="choice-trigger">›</view></td-picker></view></view>
+    <view wx:if="{{isEdit}}" class="form-row"><text>剩余课次</text><t-input type="number" data-field="remaining" value="{{remaining}}" bind:change="input" placeholder-class="ph" placeholder="请输入课次" align="right" t-class="form-control" t-class-input="form-input" /></view>
+    <view class="form-row"><text>课时费（元）</text><view class="form-choice"><t-input type="digit" data-field="price" value="{{price}}" bind:change="input" placeholder-class="ph" placeholder="每节课费用" align="right" t-class="form-control" t-class-input="form-input" /><td-picker range="{{priceOptions}}" value="{{priceIndex}}" bind:change="choosePrice" mode="selector"><view class="choice-trigger">›</view></td-picker></view></view>
+    <view class="form-row tag-row"><text>学习标签</text><view class="tag-value">
+      <view class="tag-options"><t-check-tag wx:for="{{tagOptions}}" wx:key="*this" checked="{{selectedTags.indexOf(item) !== -1}}" data-tag="{{item}}" bind:change="toggleTag" shape="round" size="small" content="{{item}}"></t-check-tag></view>
+      <t-input data-field="tags" value="{{tags}}" bind:change="input" placeholder-class="ph" placeholder="输入标签，用顿号分隔" align="right" t-class="form-control" t-class-input="form-input" />
+    </view></view>
+  </t-cell-group>
+  <t-button t-class="button-primary save" bind:tap="save" theme="primary">保存</t-button>
+  <t-toast id="t-toast" />
+</view>

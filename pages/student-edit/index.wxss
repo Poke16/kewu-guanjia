@@ -1,0 +1,18 @@
+.heading { margin:10rpx 0 8rpx; font-size:38rpx; font-weight:700; }
+.subtitle { margin:0 0 22rpx; }
+.form { padding:0 26rpx; }
+.form-row { display:flex; align-items:center; min-height:92rpx; gap:12rpx; border-bottom:1rpx solid var(--td-border-level-1-color); }
+.form-row:last-child { border-bottom:0; }
+.form-row > text:first-child { flex:0 0 6em; min-width:0; white-space:nowrap; color:var(--td-text-color-primary); font-size:24rpx; }
+.form-row > t-input,.form-row > td-picker { flex:1; min-width:0; }
+.form-choice { display:flex; align-items:center; flex:1; min-width:0; }
+.form-choice t-input { flex:1; min-width:0; }
+.form-choice td-picker { flex:none; }
+.choice-trigger { width:48rpx; color:var(--td-brand-color); font-size:34rpx; text-align:center; }
+.save { margin:20rpx 0 30rpx; }
+.grade-value { text-align:right; font-size:25rpx; color:var(--td-text-color-primary); }
+.tag-row { align-items:flex-start; padding:18rpx 0; }
+.tag-row > text:first-child { padding-top:4rpx; }
+.tag-value { flex:1; min-width:0; }
+.tag-options { display:flex; flex-wrap:wrap; gap:10rpx; margin-bottom:8rpx; }
+.tag-options > view { max-width:100%; }

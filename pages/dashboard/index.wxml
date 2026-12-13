@@ -1,0 +1,32 @@
+<view class="container">
+  <view class="page-title">学期数据看板</view>
+  <view class="month-row">
+    <td-picker value="{{month}}" bind:change="chooseMonth" mode="month" format="YYYY-MM">
+      <view class="month-picker">{{monthLabel}} ▾</view>
+    </td-picker>
+  </view>
+  <view wx:if="{{hasData}}">
+    <view class="stat-grid">
+      <t-cell-group t-class="stat-card" theme="card"><text class="stat-num">{{stats.activeCount}}</text><text class="stat-label">在册学生</text></t-cell-group>
+      <t-cell-group t-class="stat-card" theme="card"><text class="stat-num">{{stats.newCount}}</text><text class="stat-label">本期新增</text></t-cell-group>
+      <t-cell-group t-class="stat-card" theme="card"><text class="stat-num">{{stats.consumed}}</text><text class="stat-label">总课时消耗</text></t-cell-group>
+      <t-cell-group t-class="stat-card" theme="card"><text class="stat-num">¥{{stats.totalIncome}}</text><text class="stat-label">总收入</text></t-cell-group>
+      <t-cell-group t-class="stat-card" theme="card"><text class="stat-num">{{stats.renewalCount}}</text><text class="stat-label">待续费人数</text></t-cell-group>
+    </view>
+    <t-cell-group t-class="card" theme="card">
+      <view class="section-title"><text>近 6 个月收入趋势</text></view>
+      <canvas canvas-id="incomeChart" style="width: 100%; height: 356rpx;"></canvas>
+    </t-cell-group>
+    <t-cell-group wx:if="{{stats.refunds.length}}" t-class="card" theme="card">
+      <view class="section-title"><text>退款记录，已从收入净额扣减</text></view>
+      <view wx:for="{{stats.refunds}}" wx:key="id" class="statement-row">
+        <text>{{item.date}} · {{item.studentName || '未命名'}}</text><text>退款 ¥{{item.amount}}</text>
+      </view>
+    </t-cell-group>
+    <t-cell-group t-class="card" theme="card">
+      <view class="section-title"><text>近 6 个月课时消耗</text></view>
+      <canvas canvas-id="lessonChart" style="width: 100%; height: 356rpx;"></canvas>
+    </t-cell-group>
+  </view>
+  <t-empty wx:if="{{hasData === false}}" t-class="empty" description="暂无数据，先添加学生并排课吧" />
+</view>

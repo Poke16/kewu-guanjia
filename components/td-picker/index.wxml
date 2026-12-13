@@ -1,0 +1,27 @@
+<t-cell t-class="td-picker-cell" bind:click="open">
+  <view slot="title"><slot /></view>
+</t-cell>
+<t-picker
+  wx:if="{{mode === 'selector'}}"
+  visible="{{visible}}"
+  value="{{[value]}}"
+  title="{{title}}"
+  bind:confirm="confirmSelector"
+  bind:close="close"
+  bind:visible-change="onVisibleChange"
+>
+  <t-picker-item options="{{options}}" />
+</t-picker>
+<t-date-time-picker
+  wx:else
+  visible="{{visible}}"
+  mode="{{mode}}"
+  value="{{value}}"
+  start="{{start}}"
+  end="{{end}}"
+  format="{{format}}"
+  title="{{title}}"
+  bind:confirm="confirmDate"
+  bind:close="close"
+  bind:visible-change="onVisibleChange"
+/>

@@ -1,0 +1,44 @@
+<view class="container">
+  <view class="page-head">
+    <view class="page-title">试听跟进</view>
+    <t-button t-class="button-primary add-btn" bind:tap="toggleForm" theme="primary">{{showForm ? "收起" : "＋ 登记试听"}}</t-button>
+  </view>
+  <t-popup visible="{{showForm}}" placement="bottom" bind:visible-change="closeForm">
+    <view class="sheet trial-form-sheet">
+      <view class="sheet-title">试听登记<t-icon name="close" size="48rpx" bind:tap="closeForm" /></view>
+      <t-input placeholder-class="ph" placeholder="试听学生姓名" value="{{name}}" bind:change="inputName" t-class="trial-input" t-class-input="trial-input-field" />
+      <td-picker range="{{gradeOptions}}" value="{{gradeIndex}}" bind:change="chooseGrade" mode="selector"><view class="date-picker">{{grade || '请选择年级'}}</view></td-picker>
+      <t-input placeholder-class="ph" placeholder="家长联系方式" type="number" value="{{parentPhone}}" bind:change="inputPhone" t-class="trial-input" t-class-input="trial-input-field" />
+      <td-picker value="{{trialDate}}" bind:change="chooseTrialDate" mode="date" format="YYYY-MM-DD">
+        <view class="date-picker">{{trialDate || "选择试听时间"}}</view>
+      </td-picker>
+      <t-input placeholder-class="ph" placeholder="备注" value="{{note}}" bind:change="inputNote" t-class="trial-input" t-class-input="trial-input-field" />
+      <view class="trial-form-actions">
+        <t-button t-class="button-plain" bind:tap="closeForm" theme="default" variant="outline">取消</t-button>
+        <t-button t-class="button-primary" bind:tap="addTrial" theme="primary">保存</t-button>
+      </view>
+    </view>
+  </t-popup>
+  <view class="tabs-safe">
+    <t-tabs theme="tag" value="{{filter}}" bind:change="chooseFilter">
+      <t-tab-panel wx:for="{{filters}}" wx:key="*this" label="{{item}}" value="{{item}}" />
+    </t-tabs>
+  </view>
+  <t-empty wx:if="{{trials.length === 0}}" t-class="empty" description="暂无试听登记，点击右上方登记试听吧" />
+  <t-cell-group wx:for="{{trials}}" wx:key="id" t-class="card trial-card" theme="card">
+    <view class="trial-head">
+      <text class="trial-name">{{item.name}}</text>
+      <t-tag t-class="pill" theme="primary" variant="light" shape="round" size="small">{{item.status}}</t-tag>
+    </view>
+    <view class="trial-meta">{{item.grade}} · {{item.parentPhone}}</view>
+    <view class="trial-meta">试听时间：{{item.trialDate}}</view>
+    <view wx:if="{{item.note}}" class="trial-note">备注：{{item.note}}</view>
+    <view class="trial-actions">
+      <t-button wx:if="{{item.status === '待跟进'}}" t-class="button-plain small" bind:tap="setStatus" data-id="{{item.id}}" data-status="已联系" theme="default" variant="outline" size="small">已联系</t-button>
+      <t-button wx:if="{{item.status === '已联系'}}" t-class="button-plain small" bind:tap="setStatus" data-id="{{item.id}}" data-status="已报名" theme="default" variant="outline" size="small">已报名</t-button>
+      <t-button wx:if="{{item.status === '已报名' && !item.convertedStudentId}}" t-class="button-primary small" bind:tap="convert" data-id="{{item.id}}" theme="primary" size="small">转正式</t-button>
+      <t-button wx:if="{{item.status === '待跟进' || item.status === '已联系'}}" t-class="button-plain small danger-text" bind:tap="setStatus" data-id="{{item.id}}" data-status="已放弃" theme="default" variant="outline" size="small">已放弃</t-button>
+    </view>
+  </t-cell-group>
+  <t-toast id="t-toast" />
+</view>

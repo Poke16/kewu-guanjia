@@ -1,0 +1,62 @@
+@import "miniprogram_npm/tdesign-miniprogram/common/style/theme/_index.wxss";
+
+view, text, button, input, textarea, picker, scroll-view, image, canvas,
+t-avatar, t-button, t-calendar, t-cell, t-cell-group, t-check-tag, t-date-time-picker,
+t-empty, t-grid, t-grid-item, t-icon, t-input, t-popup, t-progress, t-radio, t-radio-group,
+t-search, t-step-item, t-steps, t-switch, t-tab-panel, t-tabs, t-tag, t-textarea,
+t-toast, t-picker, t-picker-item {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+page {
+  min-height: 100%;
+  background: var(--td-bg-color-page);
+  color: var(--td-text-color-primary);
+  font-size: 28rpx;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.page {
+  box-sizing: border-box;
+  padding: 28rpx 24rpx 48rpx;
+}
+
+.card {
+  box-sizing: border-box;
+  margin-bottom: 22rpx;
+  padding: 28rpx;
+  background: var(--td-bg-color-container);
+  border-radius: 24rpx;
+  box-shadow: var(--td-shadow-4);
+}
+
+.section-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 30rpx 0 18rpx;
+  font-size: 32rpx;
+  font-weight: 700;
+  color: var(--td-text-color-primary);
+}
+
+.muted {
+  color: var(--td-text-color-secondary);
+  font-size: 24rpx;
+}
+
+.green {
+  color: var(--td-brand-color);
+}
+
+.danger {
+  color: var(--td-error-color);
+}
+
+.ph { color: var(--td-text-color-placeholder); }
+.muted { color: var(--td-text-color-secondary); font-size: 26rpx; }
+.red { color: var(--td-error-color); font-weight: 600; }
+.yellow { color: var(--td-warning-color); font-weight: 600; }
+.form-control { flex: 1; min-width: 0; }
+.form-input { padding: 12rpx 0; font-size: 26rpx; line-height: 1.5; text-align: right; }

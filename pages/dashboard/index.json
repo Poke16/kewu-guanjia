@@ -1,0 +1,8 @@
+{
+  "navigationBarTitleText": "学期数据看板",
+  "usingComponents": {
+    "t-cell-group": "tdesign-miniprogram/cell-group/cell-group",
+    "t-empty": "tdesign-miniprogram/empty/empty",
+    "td-picker": "../../components/td-picker/index"
+  }
+}

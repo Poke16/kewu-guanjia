@@ -1,0 +1,9 @@
+{
+  "name": "kewu-guanjia",
+  "scripts": {
+    "test": "node --test tests/smoke.js tests/wxml-balance.js tests/features.js tests/cleanup.js tests/wxml-check-tag-content.test.js tests/relative-require.test.js tests/using-components.test.js tests/income-cleanup.test.js tests/schedule-weekdays.test.js tests/schedule-student-draft.test.js tests/time-value.test.js tests/batch1-genericization.test.js tests/batch2-fixes.test.js tests/batch3-fixes.test.js"
+  },
+  "dependencies": {
+    "tdesign-miniprogram": "^1.18.1"
+  }
+}

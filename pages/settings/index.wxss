@@ -1,0 +1,11 @@
+.menu-card { padding:0 24rpx; }
+.cloud-hint { margin-top: 16rpx; font-size: 24rpx; color: var(--td-text-color-secondary); text-align: center; }
+.settings-card { padding: 18rpx 24rpx 24rpx; }
+.form-row { display:flex; align-items:center; min-height:92rpx; gap:12rpx; border-bottom:1rpx solid var(--td-border-level-1-color); }
+.form-row > text:first-child { flex:0 0 8.5em; min-width:0; white-space:nowrap; font-size:25rpx; color:var(--td-text-color-primary); }
+.form-row > t-input { flex:1; min-width:0; }
+.setting-input { flex:1; min-width:0; }
+.setting-input-field { font-size:24rpx; text-align:right; }
+.setting-value { flex:1; min-width:0; text-align:right; color:var(--td-brand-color); }
+.setting-tip { margin:18rpx 0; font-size:21rpx; color:var(--td-text-color-secondary); line-height:1.7; }
+.save-button { color:var(--td-text-color-anti); background:var(--td-brand-color); }

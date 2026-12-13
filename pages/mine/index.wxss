@@ -1,0 +1,12 @@
+.profile { display:flex; align-items:center; padding:34rpx 28rpx; }
+.avatar { flex:none; border-radius:28rpx; background:var(--td-brand-color-light); color:var(--td-brand-color); font-weight:700; }
+.profile-info { flex:1; margin-left:22rpx; line-height:1.9; }
+.teacher-name { font-size:32rpx; font-weight:700; }
+.profile-more,.arrow { color:var(--td-text-color-secondary); font-size:40rpx; }
+.quick-stats { display:flex; justify-content:space-around; padding:26rpx 10rpx; }
+.quick-stats view { display:flex; align-items:center; flex-direction:column; gap:10rpx; }
+.quick-stats text { color:var(--td-brand-color); font-size:34rpx; font-weight:700; }
+.quick-stats label { color:var(--td-text-color-secondary); font-size:21rpx; }
+.menu-card { padding:0 24rpx; }
+.menu-icon { color:var(--td-brand-color); }
+.footer { padding:38rpx 0; color:var(--td-text-color-secondary); text-align:center; font-size:21rpx; }

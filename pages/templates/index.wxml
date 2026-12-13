@@ -1,0 +1,58 @@
+<view class="page">
+  <t-cell-group t-class="intro card" theme="card">
+    <view class="title">话术模板库</view>
+    <view class="muted">选择模板并按学生、课程信息生成话术</view>
+    <view class="preset-actions">
+      <t-button wx:if="{{canImportGeneral}}" t-class="preset-button" size="small" theme="default" variant="outline" bind:tap="importGeneralPackage">导入通用示例包</t-button>
+      <t-button wx:if="{{canDeleteGeneral}}" t-class="preset-button" size="small" theme="default" variant="outline" bind:tap="deleteGeneralPackage">删除通用示例包</t-button>
+      <t-button wx:if="{{canImportSubject}}" t-class="preset-button" size="small" theme="default" variant="outline" bind:tap="importSubjectPackage">导入{{subject}}示例包</t-button>
+      <t-button wx:if="{{canDeleteSubject}}" t-class="preset-button" size="small" theme="default" variant="outline" bind:tap="deleteSubjectPackage">删除{{subject}}示例包</t-button>
+      <view wx:if="{{!subject}}" class="muted preset-tip">设置学科后可导入对应示例包。</view>
+      <view wx:elif="{{!canImportSubject && !canDeleteSubject}}" class="muted preset-tip">当前学科暂无可导入的示例包。</view>
+    </view>
+  </t-cell-group>
+  <view class="category-tags">
+    <t-check-tag wx:for="{{categories}}" wx:key="*this" checked="{{activeCategory === item}}" data-category="{{item}}" bind:change="selectCategory" shape="round" content="{{item}}"></t-check-tag>
+  </view>
+  <t-cell-group t-class="context card" theme="card">
+    <view class="section-title">填充信息</view>
+    <td-picker wx:if="{{students.length}}" range="{{studentNames}}" value="{{studentIndex}}" bind:change="chooseStudent" mode="selector">
+      <view class="form-row"><text>学生</text><text class="form-value">{{context.studentName || '请选择学生'}}</text></view>
+    </td-picker>
+    <td-picker wx:if="{{schedules.length}}" range="{{scheduleLabels}}" value="{{scheduleIndex < 0 ? 0 : scheduleIndex}}" bind:change="chooseSchedule" mode="selector">
+      <view class="form-row"><text>课程</text><text class="form-value">{{scheduleIndex < 0 ? '选择课程自动填充' : scheduleLabels[scheduleIndex]}}</text></view>
+    </td-picker>
+    <view class="form-row"><text>日期</text><t-input value="{{context.date}}" data-field="date" bind:change="inputContext" placeholder-class="ph" placeholder="如 2026-12-11" t-class="context-input" t-class-input="context-input-field" /></view>
+    <view class="form-row"><text>时间</text><t-input value="{{context.time}}" data-field="time" bind:change="inputContext" placeholder-class="ph" placeholder="如 15:00" t-class="context-input" t-class-input="context-input-field" /></view>
+    <view class="form-row"><text>金额</text><t-input value="{{context.amount}}" data-field="amount" bind:change="inputContext" placeholder-class="ph" placeholder="如 ¥300" t-class="context-input" t-class-input="context-input-field" /></view>
+  </t-cell-group>
+  <view class="template-heading"><text>模板 {{visibleTemplates.length}} 个</text><t-button t-class="template-add" size="small" bind:tap="addTemplate" theme="default" variant="outline">新增</t-button></view>
+  <t-empty wx:if="{{!visibleTemplates.length}}" t-class="empty" description="{{templates.length ? '该分类暂无模板，点击“新增”创建。' : '模板库为空，可导入示例包或创建自己的模板。'}}" />
+  <t-cell-group wx:for="{{visibleTemplates}}" wx:key="id" t-class="template-card card" theme="card">
+    <view class="template-title">{{item.name}}<t-tag theme="primary" variant="light" size="small">{{item.category}}</t-tag></view>
+    <view class="template-content">{{item.content}}</view>
+    <view class="actions">
+      <t-button t-class="use-button template-action" size="small" data-id="{{item.id}}" bind:tap="useTemplate" theme="primary">选用</t-button>
+      <t-button t-class="template-action" size="small" data-id="{{item.id}}" bind:tap="editTemplate" theme="default" variant="outline">编辑</t-button>
+      <t-button t-class="template-action" size="small" data-id="{{item.id}}" bind:tap="removeTemplate" theme="default" variant="outline">删除</t-button>
+    </view>
+  </t-cell-group>
+  <t-cell-group wx:if="{{generatedText}}" t-class="generated card" theme="card">
+    <view class="section-title">生成的话术，可编辑</view>
+    <t-textarea t-class="template-textarea" t-class-textarea="template-textarea-field" value="{{generatedText}}" bind:change="inputGenerated" autosize="true"  />
+    <t-button t-class="use-button copy-button" bind:tap="copyGenerated" theme="primary">复制话术</t-button>
+  </t-cell-group>
+  <t-popup visible="{{showEditor}}" placement="bottom" bind:visible-change="cancelEdit">
+    <view class="sheet template-editor-sheet">
+      <view class="sheet-title">{{editingId ? '编辑模板' : '新增'}}<t-icon name="close" size="48rpx" bind:tap="cancelEdit" /></view>
+      <t-input t-class="editor-input" t-class-input="editor-input-field" value="{{editorName}}" bind:change="inputEditorName" placeholder-class="ph" placeholder="模板名称"  />
+      <td-picker range="{{categories}}" value="{{editorCategoryIndex}}" bind:change="chooseEditorCategory" mode="selector">
+        <view class="form-row"><text>分类</text><text class="form-value">{{editorCategory}}</text></view>
+      </td-picker>
+      <t-textarea t-class="template-textarea" t-class-textarea="template-textarea-field" value="{{editorContent}}" bind:change="inputEditorContent" placeholder-class="ph" placeholder="模板内容支持学生名、日期、时间、金额占位符" autosize="true"  />
+      <view class="actions"><t-button t-class="use-button template-action" size="small" bind:tap="saveTemplate" theme="primary">保存</t-button><t-button t-class="template-action" size="small" bind:tap="cancelEdit" theme="default" variant="outline">取消</t-button></view>
+    </view>
+  </t-popup>
+  <t-dialog id="t-dialog" visible="{{dialogVisible}}" title="{{dialogTitle}}" content="{{dialogContent}}" confirm-btn="{{dialogConfirmBtn}}" cancel-btn="{{dialogCancelBtn}}" bind:confirm="onDialogConfirm" bind:cancel="onDialogCancel" />
+  <t-toast id="t-toast" />
+</view>

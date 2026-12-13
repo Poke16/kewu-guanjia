@@ -1,0 +1,21 @@
+<view class="page">
+  <view class="heading">回收站</view>
+  <view class="muted subtitle">已删除的学生、课次和收入记录可在此恢复</view>
+  <view wx:for="{{groups}}" wx:for-item="group" wx:key="key">
+    <view wx:if="{{group.records.length}}" class="section-title">{{group.title}}</view>
+    <t-cell-group wx:for="{{group.records}}" wx:for-item="record" wx:key="id" t-class="card recycle-row" theme="card">
+      <view class="recycle-info">
+        <view class="recycle-title">{{record.title}}</view>
+        <view class="muted">{{record.detail}}</view>
+        <view class="deleted-at">删除时间：{{record.deletedLabel}}</view>
+      </view>
+      <view class="recycle-actions">
+        <t-button t-class="button-plain recycle-action-btn" data-id="{{record.id}}" data-collection="{{record.collection}}" bind:tap="restoreRecord" theme="default" variant="outline">恢复</t-button>
+        <t-button t-class="button-plain permanent recycle-action-btn" data-id="{{record.id}}" data-collection="{{record.collection}}" bind:tap="deletePermanently" theme="default" variant="outline">彻底删除</t-button>
+      </view>
+    </t-cell-group>
+  </view>
+  <t-empty wx:if="{{!groups[0].records.length && !groups[1].records.length && !groups[2].records.length}}" t-class="empty" description="回收站是空的" />
+  <t-dialog id="t-dialog" visible="{{dialogVisible}}" title="{{dialogTitle}}" content="{{dialogContent}}" confirm-btn="{{dialogConfirmBtn}}" cancel-btn="{{dialogCancelBtn}}" bind:confirm="onDialogConfirm" bind:cancel="onDialogCancel" />
+  <t-toast id="t-toast" />
+</view>

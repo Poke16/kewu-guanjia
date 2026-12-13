@@ -1,0 +1,32 @@
+<view class="page">
+<view class="topline"><view><view class="heading">学生信息</view><view class="muted">陪伴每一位学习者成长</view></view><view class="top-actions"><t-button t-class="add-button" bind:tap="openTrials" theme="default" variant="outline">试听管理</t-button><t-button t-class="add-button" bind:tap="addStudent" theme="primary">+ 新增</t-button></view></view>
+<view class="tabs-safe">
+<t-tabs theme="tag" value="{{status}}" bind:change="chooseStatus">
+<t-tab-panel label="在读学生 ({{activeCount}})" value="active" />
+<t-tab-panel label="已归档 ({{archivedCount}})" value="archived" />
+</t-tabs>
+</view>
+<t-search placeholder="搜索学生姓名或年级" value="{{query}}" bind:change="onSearch" />
+<view wx:for="{{students}}" wx:key="id" data-id="{{item.id}}" bindtap="openStudent">
+<t-cell-group t-class="student-card card" theme="card">
+<view class="student-head">
+<t-avatar t-class="student-avatar" size="78rpx" shape="round">{{item.initial}}</t-avatar>
+<view class="student-main"><view class="student-name">{{item.name}}<text class="grade">{{item.grade}}</text><t-tag wx:if="{{subject}}" theme="primary" variant="light" size="small">{{subject}}</t-tag><t-tag wx:if="{{item.renewal}}" theme="danger" variant="light" size="small">续费</t-tag></view><view class="muted">{{item.phone}}</view></view>
+<t-button t-class="archive-action" data-id="{{item.id}}" data-status="{{item.status}}" catch:tap="toggleArchive" theme="default" variant="outline">{{item.status === 'archived' ? '恢复' : '归档'}}</t-button>
+<view class="arrow">></view>
+</view>
+<view class="tag-line"><t-tag wx:for="{{item.tags}}" wx:key="*this" t-class="pill" theme="primary" variant="light" shape="round" size="small">{{item}}</t-tag></view>
+<view class="balance-row">
+<view><text class="balance-number {{item.lowRemaining ? 'danger' : ''}}">{{item.remaining}}</text><text class="muted"> / {{item.totalLessons}} 节剩余</text></view>
+<t-tag wx:if="{{item.lowRemaining}}" theme="danger" variant="light" size="small">仅剩 {{item.remaining}} 节</t-tag>
+<t-tag wx:elif="{{item.renewal}}" theme="warning" variant="light" size="small">课时不足</t-tag>
+<view wx:elif="{{item.goal}}" class="green">目标 {{item.goal}} 分</view>
+<view wx:else class="green">目标未设置</view>
+<t-tag wx:if="{{item.forecast && item.forecast.level !== 'none'}}" t-class="forecast" theme="{{item.forecast.level === 'red' ? 'danger' : 'warning'}}" variant="light" size="small">{{item.forecastText}}</t-tag>
+</view>
+<t-progress t-class="student-progress" percentage="{{item.totalLessons ? item.consumed * 100 / item.totalLessons : 0}}" stroke-width="8rpx" label="{{false}}" />
+</t-cell-group>
+</view>
+<t-empty wx:if="{{!students.length}}" t-class="empty" description="没有找到学生，试试调整搜索条件" />
+<t-dialog id="t-dialog" visible="{{dialogVisible}}" title="{{dialogTitle}}" content="{{dialogContent}}" confirm-btn="{{dialogConfirmBtn}}" cancel-btn="{{dialogCancelBtn}}" bind:confirm="onDialogConfirm" bind:cancel="onDialogCancel" />
+</view>

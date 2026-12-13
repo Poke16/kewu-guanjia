@@ -1,0 +1,40 @@
+{
+  "pages": [
+    "pages/home/index",
+    "pages/students/index",
+    "pages/schedule/index",
+    "pages/income/index",
+    "pages/mine/index",
+    "pages/toolbox/index",
+  "pages/settings/index",
+    "pages/templates/index",
+    "pages/student-detail/index",
+    "pages/student-edit/index",
+    "pages/records/index",
+    "pages/dashboard/index",
+    "pages/trials/index",
+    "pages/recycle-bin/index",
+    "pages/makeup-todos/index"
+  ],
+  "window": {
+    "navigationBarTitleText": "课务管家",
+    "navigationBarBackgroundColor": "#ffffff",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#f3f3f3",
+    "backgroundTextStyle": "light"
+  },
+  "tabBar": {
+    "color": "#99938c",
+    "selectedColor": "#0052d9",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "white",
+    "list": [
+      { "pagePath": "pages/home/index", "text": "首页", "iconPath": "assets/tabbar/home.png", "selectedIconPath": "assets/tabbar/home-active.png" },
+      { "pagePath": "pages/students/index", "text": "学生信息", "iconPath": "assets/tabbar/students.png", "selectedIconPath": "assets/tabbar/students-active.png" },
+      { "pagePath": "pages/schedule/index", "text": "排课", "iconPath": "assets/tabbar/schedule.png", "selectedIconPath": "assets/tabbar/schedule-active.png" },
+      { "pagePath": "pages/income/index", "text": "收入", "iconPath": "assets/tabbar/income.png", "selectedIconPath": "assets/tabbar/income-active.png" },
+      { "pagePath": "pages/mine/index", "text": "我的", "iconPath": "assets/tabbar/mine.png", "selectedIconPath": "assets/tabbar/mine-active.png" }
+    ]
+  },
+  "sitemapLocation": "sitemap.json"
+}

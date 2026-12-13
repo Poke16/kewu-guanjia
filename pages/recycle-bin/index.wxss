@@ -1,0 +1,10 @@
+.heading { margin:10rpx 0 8rpx; font-size:38rpx; font-weight:700; }
+.subtitle { margin:0 0 22rpx; }
+.recycle-row { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:14rpx; padding:22rpx; }
+.recycle-info { flex:1; min-width:0; }
+.recycle-title { margin-bottom:8rpx; overflow-wrap:anywhere; font-size:27rpx; font-weight:600; }
+.deleted-at { margin-top:8rpx; color:var(--td-text-color-secondary); font-size:19rpx; }
+.recycle-actions { display:flex; flex-direction:column; gap:8rpx; }
+.recycle-actions .recycle-action-btn { width:100%; min-width:0; margin:0; padding:0 10rpx; font-size:20rpx; }
+.permanent { color:var(--td-error-color); }
+.empty { padding:80rpx 20rpx; color:var(--td-text-color-secondary); text-align:center; }

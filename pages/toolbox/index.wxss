@@ -1,0 +1,5 @@
+.tool-card { padding:0 24rpx; }
+.tool-entry { min-width:0; }
+.sync-button { flex:none; }
+.calendar-limit { padding:12rpx 0 20rpx; font-size:20rpx; line-height:1.6; color:var(--td-text-color-secondary); }
+.toolbox-footer { display:flex; flex-direction:column; gap:6rpx; padding:48rpx 0 20rpx; text-align:center; font-size:21rpx; line-height:1.6; color:var(--td-text-color-secondary); }

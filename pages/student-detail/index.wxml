@@ -1,0 +1,100 @@
+<view class="page">
+<t-empty wx:if="{{!student.id}}" t-class="empty" description="未找到该学生" />
+<block wx:if="{{student.id}}">
+<t-cell-group t-class="hero card" theme="card">
+<view class="profile-top">
+<t-avatar t-class="student-avatar" size="92rpx" shape="round">{{student.initial}}</t-avatar>
+<view class="profile-info"><view class="student-name">{{student.name}} <text class="grade">{{student.grade}}</text></view><view class="muted">{{student.phone}}</view></view>
+<t-button t-class="edit" bind:tap="editStudent" theme="primary" variant="outline" size="small">编辑</t-button>
+</view>
+<view class="subject-row"><t-tag wx:if="{{student.subject}}" t-class="pill" theme="primary" variant="light" shape="round" size="small">{{student.subject}}</t-tag><t-tag wx:for="{{student.tags}}" wx:key="*this" t-class="pill" theme="primary" variant="light" shape="round" size="small">{{item}}</t-tag><t-tag wx:if="{{student.remaining <= 2 && student.status === 'active'}}" theme="danger" variant="light" size="small">仅剩 {{student.remaining}} 节</t-tag><t-tag wx:elif="{{student.remaining <= 3 && student.status === 'active'}}" theme="warning" variant="light" size="small">待续费</t-tag></view>
+<view class="progress-label"><text>课时使用情况</text><text>{{student.consumed}} / {{student.totalLessons}} 节</text></view>
+<t-progress t-class="student-progress" percentage="{{student.progress}}" stroke-width="12rpx" label="{{false}}" />
+<view class="lesson-stats"><view><text class="big">{{student.totalLessons}}</text><text class="muted">总课次</text></view><view><text class="big {{student.remaining <= 2 && student.status === 'active' ? 'danger' : ''}}">{{student.remaining}}</text><text class="muted">剩余课次</text></view><view><text class="big">{{student.consumed}}</text><text class="muted">已消耗</text></view></view>
+</t-cell-group>
+<view wx:if="{{student.remaining <= 2 && student.status === 'active'}}" class="low-tip"><t-icon name="error-circle-filled" /> 仅剩 {{student.remaining}} 节课时，请尽快续费</view><view wx:elif="{{student.remaining <= 3 && student.status === 'active'}}" class="renewal-tip"><t-icon name="error-circle-filled" /> 课时不足 {{student.remaining}} 节，请及时安排续费</view>
+<t-cell-group t-class="card value-card" theme="card">
+<view class="value-title">课时价值</view>
+<view class="value-grid"><view><text class="value-num">¥{{student.totalValue}}</text><text class="muted">总价值</text></view><view><text class="value-num green">¥{{student.remainingValue}}</text><text class="muted">剩余价值</text></view><view><text class="value-num">¥{{student.consumedValue}}</text><text class="muted">已消费价值</text></view></view>
+<view class="value-footer">每节课时费 <text>¥{{student.price}}</text><text wx:if="{{student.goal}}" class="target">{{subject ? subject + '目标' : '目标'}} {{student.goal}} 分</text></view>
+</t-cell-group>
+<t-cell-group t-class="card info-card" theme="card">
+<view class="detail-line"><text>家庭住址</text><text>{{student.address || '未填写'}}</text></view>
+<view class="detail-line"><text>年级</text><text>{{student.grade}}</text></view>
+<view wx:if="{{student.subject}}" class="detail-line"><text>学习科目</text><text>{{student.subject}}</text></view>
+</t-cell-group>
+<view class="section-title"><text>学习档案</text></view>
+<t-cell-group t-class="card detail-card" theme="card">
+<view class="extra-row"><text>续费预测</text><text class="{{forecast.level}}">{{forecastText}}</text></view>
+<view class="extra-row"><text>出勤率</text><text>{{leaveStats.rate}}，已上 {{leaveStats.attended}} 节，请假 {{leaveStats.leaveCount}} 次</text></view>
+<view class="extra-row"><text>作业完成率</text><text>{{homeworkRate.rate === null ? '暂无标记' : homeworkRate.rate + '%' + homeworkRate.done + '/' + homeworkRate.total + '节'}}</text></view>
+</t-cell-group>
+<view class="section-title"><text>学期结课报告卡</text></view>
+<t-cell-group t-class="card card-tools" theme="card">
+<view class="tool-date-row"><text>学期开始</text><td-picker value="{{reportStartDate}}" bind:change="chooseReportStartDate" mode="date" format="YYYY-MM-DD"><view class="tool-date">{{reportStartDate}}</view></td-picker></view>
+<view class="tool-date-row"><text>学期结束</text><td-picker value="{{reportEndDate}}" bind:change="chooseReportEndDate" mode="date" format="YYYY-MM-DD"><view class="tool-date">{{reportEndDate}}</view></td-picker></view>
+<t-button t-class="button-primary" bind:tap="generateReportCard" theme="primary">报告卡</t-button>
+<image wx:if="{{reportImagePath}}" class="generated-card" src="{{reportImagePath}}" mode="widthFix" />
+<view wx:if="{{reportImagePath}}" class="image-actions">
+<t-button t-class="button-plain" data-kind="report" bind:tap="saveGeneratedImage" theme="default" variant="outline">保存到相册</t-button>
+<t-button t-class="button-primary" data-kind="report" bind:tap="shareGeneratedImage" theme="primary">分享给家长</t-button>
+</view>
+</t-cell-group>
+<t-cell-group t-class="card record-links" theme="card">
+<view class="record-link-content"><text class="record-count">{{courseCount}}</text><text>课程记录</text></view>
+<view class="record-link-content"><text class="record-count">{{feedbackCount}}</text><text>课后反馈</text></view>
+</t-cell-group>
+<t-cell-group t-class="card score-card" theme="card">
+<view class="section-title score-heading"><text>成绩记录</text><t-button t-class="score-add-button" size="small" bind:tap="openScoreForm" theme="primary">+ 记成绩</t-button></view>
+<t-empty wx:if="{{!scores.length}}" t-class="empty" description="暂无成绩记录，先录入一次测验成绩吧" />
+<view wx:for="{{scores}}" wx:key="id" class="score-row"><text>{{item.date}} {{item.name}}</text><text>{{item.score}} / {{item.max}}</text><t-button t-class="score-delete" data-id="{{item.id}}" bind:tap="deleteScore" theme="default" variant="text" size="small">删除</t-button></view>
+</t-cell-group>
+</block>
+<t-popup visible="{{showScoreForm}}" placement="bottom" bind:visible-change="closeScoreForm">
+<view class="sheet score-sheet">
+<view class="sheet-title">录入成绩<t-icon name="close" size="48rpx" bind:tap="closeScoreForm" /></view>
+<view class="form-row"><text>考试名称</text><t-input t-class="form-control" t-class-input="score-input-field" placeholder-class="ph" placeholder="考试名称，如：月考" value="{{scoreName}}" bind:change="inputScoreName" /></view>
+<view class="form-row"><text>得分</text><t-input t-class="form-control" t-class-input="score-input-field" placeholder-class="ph" placeholder="得分" type="number" value="{{scoreValue}}" bind:change="inputScoreValue" /></view>
+<view class="form-row"><text>满分</text><t-input t-class="form-control" t-class-input="score-input-field" placeholder-class="ph" placeholder="满分" type="number" value="{{scoreMax}}" bind:change="inputScoreMax" /></view>
+<view class="form-row"><text>日期</text><td-picker value="{{scoreDate}}" bind:change="chooseScoreDate" mode="date" format="YYYY-MM-DD"><view class="form-picker-value">{{scoreDate || '选择日期'}}</view></td-picker></view>
+<view class="score-actions">
+<t-button t-class="button-plain" bind:tap="closeScoreForm" theme="default" variant="outline">取消</t-button>
+<t-button t-class="button-primary score-submit" bind:tap="addScore" theme="primary">记成绩</t-button>
+</view>
+</view>
+</t-popup>
+<block wx:if="{{student.id}}">
+<view class="section-title"><text>最近上课</text><text class="muted">共 {{courseCount}} 次</text></view>
+<t-cell-group wx:if="{{lessons.length}}" t-class="card" theme="card">
+<view wx:for="{{lessons}}" wx:key="id" class="lesson">
+<view class="lesson-top"><text>{{item.date}} {{item.start}}-{{item.end}}</text><text class="green">¥{{item.amount}}</text></view>
+<view class="topic">{{item.topic}}</view>
+<view class="muted lesson-homework">作业：{{item.homework}}</view>
+<t-button t-class="feedback-action" data-id="{{item.id}}" bind:tap="openFeedback" theme="primary" variant="text">课后反馈</t-button>
+</view>
+</t-cell-group>
+<t-empty wx:else t-class="empty" description="还没有课程记录" />
+<view class="actions"><t-button t-class="button-plain" bind:tap="archiveStudent" theme="default" variant="outline">{{student.status === 'archived' ? '恢复' : '归档'}}</t-button><t-button t-class="button-plain delete-student" bind:tap="deleteStudent" theme="default" variant="outline">删除</t-button><t-button t-class="button-primary" bind:tap="openRecharge" theme="primary">+ 课时充值</t-button></view>
+</block>
+<t-popup visible="{{showRecharge}}" placement="bottom" bind:visible-change="closeRecharge">
+<view class="sheet" catchtap="noop">
+<view class="sheet-title">课时充值<t-icon name="close" size="48rpx" bind:tap="closeRecharge" /></view>
+<view class="muted">当前课时费 ¥{{student.price}} / 节</view>
+<view class="form-row"><text>充值课次</text><t-input type="number" placeholder-class="ph" placeholder="输入课次" value="{{rechargeCount}}" bind:change="inputRechargeCount" align="right" t-class="form-control" t-class-input="form-input" /></view>
+<view class="form-row"><text>充值金额</text><text class="green">¥{{rechargeAmount}}</text></view>
+<view class="form-row"><text>支付方式</text><td-picker range="{{payments}}" value="{{paymentIndex}}" bind:change="choosePayment" mode="selector"><view class="form-picker-value">{{payments[paymentIndex]}}</view></td-picker></view>
+<view class="form-row"><text>备注</text><t-input placeholder-class="ph" placeholder="选填" value="{{rechargeNote}}" bind:change="inputRechargeNote" align="right" t-class="form-control" t-class-input="form-input" /></view>
+<t-button t-class="button-primary submit" bind:tap="saveRecharge" theme="primary">确认</t-button>
+</view>
+</t-popup>
+<t-popup visible="{{showFeedback}}" placement="bottom" bind:visible-change="closeFeedback">
+<view class="sheet feedback-sheet" catchtap="noop">
+<view class="sheet-title">课后反馈<t-icon name="close" size="48rpx" bind:tap="closeFeedback" /></view>
+<t-textarea t-class="feedback-input" t-class-textarea="feedback-input-field" value="{{feedbackText}}" bind:change="inputFeedback" maxlength="-1" />
+<t-button t-class="button-primary submit" bind:tap="saveFeedback" theme="primary">保存并复制</t-button>
+</view>
+</t-popup>
+<canvas canvas-id="reportCanvas" style="position:fixed;left:-10000px;top:0;width:750px;height:{{reportCanvasHeight}}px;" />
+<t-dialog id="t-dialog" visible="{{dialogVisible}}" title="{{dialogTitle}}" content="{{dialogContent}}" confirm-btn="{{dialogConfirmBtn}}" cancel-btn="{{dialogCancelBtn}}" bind:confirm="onDialogConfirm" bind:cancel="onDialogCancel" />
+<t-toast id="t-toast" />
+</view>

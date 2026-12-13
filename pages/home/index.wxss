@@ -1,0 +1,57 @@
+.brand-title { margin:8rpx 0 18rpx; color:var(--td-brand-color); font-size:46rpx; font-weight:700; letter-spacing:2rpx; }
+.welcome { display:flex; align-items:center; justify-content:space-between; margin:14rpx 0 28rpx; }
+.welcome > view { flex:1; min-width:0; }
+.hello { font-size:38rpx; font-weight:700; }
+.date { margin-top:10rpx; color:var(--td-text-color-secondary); font-size:23rpx; }
+.avatar { flex:none; border-radius:50%; background:var(--td-brand-color-light); color:var(--td-brand-color); font-weight:700; }
+.summary { display:flex; min-height:228rpx; box-sizing:border-box; padding:32rpx; border-radius:26rpx; color:var(--td-text-color-anti); background:linear-gradient(125deg,var(--td-brand-color),var(--td-brand-color-active)); }
+.summary-main { flex:1; min-width:0; }
+.summary-label { color:var(--td-text-color-anti); font-size:24rpx; }
+.summary-value { overflow-wrap:anywhere; margin:20rpx 0 14rpx; font-size:54rpx; font-weight:700; }
+.summary-caption { color:var(--td-text-color-anti); font-size:21rpx; }
+.summary-side { display:flex; flex-direction:column; justify-content:space-around; padding-left:28rpx; border-left:1rpx solid var(--td-text-color-anti); }
+.mini-stat { display:flex; align-items:baseline; gap:12rpx; }
+.mini-value { font-size:34rpx; font-weight:700; }
+.mini-label { color:var(--td-text-color-anti); font-size:21rpx; }
+.renewal-card { margin-top:22rpx; padding:24rpx; border-radius:22rpx; background:var(--td-error-color-light); }
+.renewal-heading { display:flex; flex-wrap:wrap; justify-content:space-between; gap:8rpx; color:var(--td-error-color); font-weight:700; }
+.renewal-count { font-size:22rpx; font-weight:400; }
+.renewal-row { display:flex; align-items:center; gap:10rpx; margin-top:20rpx; }
+.renewal-dot { flex:none; background:var(--td-error-color-light-active); color:var(--td-error-color); }
+.renewal-name { flex:1; min-width:0; margin-left:6rpx; overflow-wrap:anywhere; }
+.renewal-left { flex:none; color:var(--td-error-color); font-size:23rpx; }
+.more { padding:0; color:var(--td-text-color-secondary); font-size:23rpx; font-weight:400; }
+.schedule-row { display:flex; align-items:center; min-height:100rpx; }
+.schedule-row + .schedule-row { border-top:1rpx solid var(--td-border-level-1-color); }
+.time { width:120rpx; white-space:nowrap; color:var(--td-text-color-secondary); font-size:24rpx; }
+.time text { display:block; margin-top:5rpx; color:var(--td-text-color-secondary); font-size:20rpx; }
+.timeline { width:8rpx; height:48rpx; margin-right:22rpx; border-radius:8rpx; background:var(--td-brand-color); }
+.schedule-info { flex:1; min-width:0; overflow-wrap:anywhere; line-height:1.8; }
+.schedule-price .lesson-amount { color:var(--td-brand-color); font-weight:600; }
+.empty { text-align:center; color:var(--td-text-color-secondary); }
+.lesson-row { display:flex; align-items:center; padding:8rpx 0; }
+.lesson-row + .lesson-row { margin-top:18rpx; padding-top:22rpx; border-top:1rpx solid var(--td-border-level-1-color); }
+.lesson-avatar { flex:none; background:var(--td-brand-color-light); color:var(--td-brand-color); }
+.lesson-info { flex:1; min-width:0; margin-left:18rpx; line-height:1.8; }
+.lesson-info .muted { overflow:hidden; text-overflow:ellipsis; white-space:nowrap }
+.quick-actions { padding:0; margin-top:24rpx; }
+.tomorrow-card { background: var(--td-brand-color-light); }
+.tomorrow-heading { display: flex; align-items: baseline; justify-content: space-between; font-size: 30rpx; font-weight: 600; color: var(--td-text-color-primary); margin-bottom: 16rpx; }
+.schedule-time { flex:0 0 auto; white-space:nowrap; margin-right:20rpx; font-size:28rpx; font-weight:600; color:var(--td-brand-color); }
+.schedule-main { flex: 1; display: flex; flex-direction: column; }
+.expiring-card { background: var(--td-warning-color-light); }
+.makeup-reminder { display:block; margin-top:22rpx; background:var(--td-brand-color-light); }
+.makeup-reminder > view { flex:1; min-width:0; overflow-wrap:anywhere; }
+.summary-next { min-width:0; margin-bottom:10rpx; color:var(--td-text-color-anti); font-size:26rpx; overflow-wrap:anywhere; }
+.summary-unit { margin-left: 6rpx; font-size: 28rpx; font-weight: 400; }
+.group-pill { background:var(--td-brand-color-light); color:var(--td-brand-color); }
+@media screen and (max-width: 360px) {
+  .summary { flex-direction:column; gap:20rpx; }
+  .summary-side { flex-direction:row; padding:16rpx 0 0; border-left:0; border-top:1rpx solid var(--td-text-color-anti); }
+}
+.makeup-reminder .renewal-heading { display:flex; align-items:center; gap:12rpx; }
+.makeup-reminder .renewal-heading > text:first-child { flex:none; }
+.makeup-reminder .renewal-count { flex:1; min-width:0; overflow-wrap:anywhere; }
+.renewal-count-quiet { color:var(--td-text-color-secondary); }
+.renewal-count-alert { color:var(--td-error-color); }
+.makeup-reminder .more { flex:none; white-space:nowrap; }

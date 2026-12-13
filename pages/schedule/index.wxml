@@ -1,0 +1,148 @@
+<view class="page">
+  <view class="topline">
+    <view><view class="heading">排课日历</view><view class="muted">确认上课后自动消课并计入收入</view></view>
+    <view class="top-actions">
+      <view class="tabs-safe-header">
+        <t-tabs theme="tag" value="{{viewMode}}" bind:change="toggleView">
+          <t-tab-panel label="月历" value="month" />
+          <t-tab-panel label="列表" value="list" />
+        </t-tabs>
+      </view>
+      <t-button t-class="add-button" bind:tap="openForm" theme="primary">＋ 排课</t-button>
+    </view>
+  </view>
+  <t-cell-group wx:if="{{viewMode === 'list'}}" t-class="calendar card" theme="card">
+    <view class="month-nav"><text data-offset="-1" bindtap="shiftWeek">‹</text><text>{{monthLabel}}</text><text data-offset="1" bindtap="shiftWeek">›</text></view>
+    <view class="week">
+      <view wx:for="{{week}}" wx:key="date" class="day {{selectedDate === item.date ? 'day-active' : ''}}" data-date="{{item.date}}" bindtap="selectDate">
+        <text>{{item.day}}</text><text class="day-number">{{item.number}}</text><view wx:if="{{item.date === selectedDate}}" class="day-dot"></view>
+      </view>
+    </view>
+  </t-cell-group>
+  <t-cell-group wx:else t-class="calendar card" theme="card">
+    <view class="month-nav"><text data-offset="-1" bindtap="shiftMonth">‹</text><text>{{monthLabel}}</text><text data-offset="1" bindtap="shiftMonth">›</text></view>
+    <view class="month-grid">
+      <view wx:for="{{monthWeekdays}}" wx:key="*this" class="month-weekday">{{item}}</view>
+      <view wx:for="{{calendarDays}}" wx:key="key" class="month-day {{item.date && selectedDate === item.date ? 'month-day-active' : ''}}" data-date="{{item.date}}" bindtap="selectDate">
+        <block wx:if="{{item.date}}">
+          <text class="month-day-number">{{item.number}}</text>
+          <view wx:if="{{item.hasLesson}}" class="month-day-dot"></view>
+        </block>
+      </view>
+    </view>
+  </t-cell-group>
+  <view class="section-title"><text>{{selectedDate}} 课程</text><text class="more" bindtap="openRecords">课程记录 ›</text></view>
+  <t-cell-group wx:if="{{lessons.length}}" t-class="card" theme="card">
+    <view wx:for="{{lessons}}" wx:key="id" class="class-row">
+      <view class="class-time">{{item.start}}<text>{{item.end}}</text></view>
+      <view class="class-line {{item.status === 'completed' ? 'line-done' : ''}}"></view>
+      <view class="class-body">
+        <view class="class-title">{{item.displayNames}} <t-tag wx:if="{{subject}}" t-class="pill" theme="primary" variant="light" shape="round" size="small">{{subject}}</t-tag><t-tag t-class="pill group-pill" theme="primary" variant="light" shape="round" size="small">{{item.groupLabel}}</t-tag></view>
+        <view class="muted">{{item.topic}}</view>
+        <view class="class-bottom"><text>¥{{item.displayPrice}} · {{item.start}}-{{item.end}}</text><text wx:if="{{item.leaveLabel}}" class="leave-mark">{{item.leaveLabel}}</text><text wx:if="{{item.makeupForLeaveId}}" class="makeup-label">补课</text><text wx:if="{{item.makeupLabel}}" class="makeup-source">{{item.makeupLabel}}</text><text wx:if="{{item.status === 'completed'}}" class="done-label">已上课</text><text wx:if="{{item.status === 'confirmed'}}" class="planned-label">已排课</text><text wx:if="{{item.status === 'leave'}}" class="leave-label">已请假</text><text wx:if="{{item.status === 'cancelled'}}" class="cancelled-label">已取消</text><t-button wx:if="{{item.status !== 'completed' && item.status !== 'confirmed' && item.status !== 'leave' && item.status !== 'cancelled'}}" t-class="confirm-btn" data-id="{{item.id}}" bind:tap="confirmLesson" theme="primary">确认上课</t-button>
+      <t-button wx:if="{{item.status !== 'completed' && item.status !== 'leave' && item.status !== 'cancelled'}}" t-class="leave-btn" data-id="{{item.id}}" bind:tap="markLeave" theme="default" variant="outline">请假</t-button><t-button wx:if="{{item.status !== 'completed' && item.status !== 'leave' && item.status !== 'cancelled'}}" t-class="leave-btn" data-id="{{item.id}}" bind:tap="deleteSchedule" theme="default" variant="outline">删除</t-button><t-button wx:if="{{item.batchId && item.status !== 'completed' && item.status !== 'leave' && item.status !== 'cancelled'}}" t-class="leave-btn" data-batch="{{item.batchId}}" bind:tap="deleteBatch" theme="default" variant="outline">撤销整批</t-button>
+</view>
+      </view>
+    </view>
+  </t-cell-group>
+  <t-empty wx:else t-class="empty" description="这一天还没有安排课程，点击右上角开始排课" />
+
+  <t-popup visible="{{showForm}}" placement="bottom" bind:visible-change="closeForm">
+    <view class="sheet" catchtap="noop">
+      <view class="sheet-title">新增{{subject ? subject + '课程' : '课程'}} <text bindtap="closeForm">×</text></view>
+
+<view class="form-row student-row"><text>学生</text><view class="student-chips"><t-button bindtap="openStudentPanel">{{selectedStudentIds.length ? '已选 ' + selectedStudentIds.length + ' 人' : '选择学生'}}</t-button></view></view>
+<view wx:if="{{lowWarning}}" class="low-warning">{{lowWarning}}</view>
+      <view class="form-row"><text>日期</text><td-picker value="{{formDate}}" bind:change="chooseFormDate" mode="date" format="YYYY-MM-DD"><view class="form-picker-value">{{formDate}}　›</view></td-picker></view>
+<view class="form-row"><text>开始时间</text><td-picker value="{{start}}" bind:change="changeStart" mode="{{timeMode}}" format="HH:mm"><view class="form-picker-value">{{start || '请选择'}}</view></td-picker></view>
+<view class="form-row"><text>结束时间</text><td-picker value="{{end}}" bind:change="changeEnd" mode="{{timeMode}}" format="HH:mm"><view class="form-picker-value">{{end || '请选择'}}</view></td-picker></view>
+      <view class="form-row"><text>课程内容</text><t-input value="{{topic}}" bind:change="inputTopic" placeholder-class="ph" placeholder="如：本节课的主题" align="right" t-class="form-control" t-class-input="form-input" /></view>
+      <view class="form-row"><text>每周重复</text><t-switch value="{{repeatWeekly}}" bind:change="toggleRepeat"  /></view>
+      <view wx:if="{{repeatWeekly}}">
+<view class="form-row weekday-row"><text>星期</text><view class="weekday-chips"><block wx:for="{{weekdays}}" wx:key="value"><view class="weekday-chip {{repeatWeekdays.indexOf(item.value) > -1 ? 'selected' : ''}}" data-value="{{item.value}}" bindtap="toggleRepeatWeekday">{{item.label}}</view></block></view></view>
+        <view class="form-row"><text>重复周数</text><t-input type="number" value="{{repeatWeeks}}" bind:change="inputRepeatWeeks" placeholder-class="ph" placeholder="如：8" align="right" t-class="form-control" t-class-input="form-input" /></view>
+        <view class="form-row"><text>截止日期</text><td-picker value="{{repeatUntil}}" bind:change="chooseRepeatUntil" mode="date" format="YYYY-MM-DD"><view class="form-picker-value">{{repeatUntil || '可选，留空按周数'}}</view></td-picker></view>
+      </view>
+      <t-button t-class="button-primary submit" bind:tap="addLesson" theme="primary">保存</t-button>
+    </view>
+  </t-popup>
+<t-popup visible="{{studentPanelVisible}}" placement="bottom" bind:visible-change="onStudentPanelVisibleChange"><view class="sheet student-panel" catchtap="noop"><view class="sheet-title">选择学生 <text bindtap="cancelStudentPanel">×</text></view><view class="form-row student-filter-row"><t-input value="{{studentSearch}}" bind:change="inputStudentSearch" placeholder-class="ph" placeholder="搜学生姓名或年级" t-class="student-search-input" t-class-input="form-input" /><td-picker range="{{gradeFilterOptions}}" value="{{gradeFilterIndex}}" bind:change="chooseGradeFilter" mode="selector"><view class="grade-filter-value">{{gradeFilterOptions[gradeFilterIndex]}}</view></td-picker></view><view class="student-chips"><block wx:for="{{filteredStudents}}" wx:key="id"><view class="student-chip {{draftSelectedStudentIds.indexOf(item.id) > -1 ? 'selected' : ''}}" data-id="{{item.id}}" bindtap="toggleDraftStudent">{{item.name}}</view></block></view><view wx:if="{{!filteredStudents.length}}" class="empty">没有符合条件的学生，换个关键词试试</view><t-button t-class="button-primary submit" bind:tap="confirmStudentPanel" theme="primary">确定</t-button></view></t-popup>
+  <t-popup visible="{{showLeave}}" placement="bottom" bind:visible-change="closeLeave">
+    <view class="sheet" catchtap="noop">
+      <view class="sheet-title">请假处理 <text bindtap="closeLeave">×</text></view>
+      <view class="tabs-safe">
+        <t-tabs theme="tag" value="{{leaveMethod}}" bind:change="chooseLeaveMethod">
+          <t-tab-panel label="顺延补课" value="makeup" />
+          <t-tab-panel label="退费" value="refund" />
+          <t-tab-panel label="取消不补" value="cancel" />
+        </t-tabs>
+      </view>
+<view wx:if="{{leaveStudents.length > 1}}" class="form-row student-row"><text>学生</text><view class="student-chips"><block wx:for="{{leaveStudents}}" wx:key="id"><view class="student-chip {{leaveStudentId === item.id ? 'selected' : ''}}" data-id="{{item.id}}" bindtap="chooseLeaveStudent">{{item.name}}</view></block></view></view>
+      <view class="form-row"><text>请假原因</text><t-input value="{{leaveReason}}" bind:change="inputLeaveReason" placeholder-class="ph" placeholder="可选" align="right" t-class="form-control" t-class-input="form-input" /></view>
+      <block wx:if="{{leaveMethod === 'makeup'}}">
+        <view class="form-row"><text>补课日期</text><td-picker value="{{makeupDate}}" bind:change="chooseMakeupDate" mode="date" format="YYYY-MM-DD"><view class="form-picker-value">{{makeupDate || '请选择'}}　›</view></td-picker></view>
+        <view class="leave-shortcuts"><t-button t-class="shortcut-button" bind:tap="chooseOneWeek" theme="default" variant="outline">一周后</t-button><view>下学期再补 <t-switch value="{{nextTermMakeup}}" bind:change="chooseNextTerm"  /></view></view>
+      </block>
+      <view wx:if="{{leaveMethod === 'refund'}}" class="form-row"><text>退款金额</text><t-input type="digit" value="{{refundAmount}}" bind:change="inputRefundAmount" placeholder-class="ph" placeholder="请输入金额" align="right" t-class="form-control" t-class-input="form-input" /></view>
+      <t-button t-class="button-primary submit" bind:tap="submitLeave" theme="primary">确认请假</t-button>
+    </view>
+  </t-popup>
+</view>
+<t-popup visible="{{showFlow}}" placement="bottom" bind:visible-change="closeFlow">
+<view class="sheet flow-sheet" catchtap="noop">
+  <view class="sheet-title">上课流程 <text bindtap="closeFlow">×</text></view>
+  <view class="flow-steps">
+    <view class="flow-step {{flowStep >= 1 ? 'done' : ''}}">1 考勤</view>
+    <view class="flow-step {{flowStep >= 2 ? 'done' : ''}}">2 作业</view>
+    <view class="flow-step {{flowStep >= 3 ? 'done' : ''}}">3 反馈</view>
+  </view>
+  <view wx:if="{{flowStep === 1}}" class="flow-body">
+    <view class="flow-done">✓ 已确认上课</view>
+    <view class="flow-lesson">{{flowLesson.displayNames}} · {{flowLesson.date}} {{flowLesson.start}}-{{flowLesson.end}}</view>
+    <view class="flow-note">已为参课学生各扣 1 课时并记收入</view>
+  </view>
+  <view wx:if="{{flowStep === 2}}" class="flow-body">
+    <block wx:for="{{flowRecords}}" wx:key="id">
+      <view class="flow-homework-row">
+        <text class="flow-student-name">{{item.studentName}}</text>
+        <view class="flow-chips">
+          <view class="flow-chip {{flowHomework[item.id] === 'none' ? 'selected' : ''}}" data-id="{{item.id}}" data-status="none" bindtap="chooseFlowHomework">未布置</view>
+          <view class="flow-chip {{flowHomework[item.id] === 'todo' ? 'selected' : ''}}" data-id="{{item.id}}" data-status="todo" bindtap="chooseFlowHomework">待完成</view>
+          <view class="flow-chip {{flowHomework[item.id] === 'done' ? 'selected' : ''}}" data-id="{{item.id}}" data-status="done" bindtap="chooseFlowHomework">已完成</view>
+        </view>
+      </view>
+    </block>
+  </view>
+  <view wx:if="{{flowStep === 3}}" class="flow-body">
+    <view wx:if="{{flowRecords.length > 1}}" class="flow-chips flow-student-switch">
+      <block wx:for="{{flowRecords}}" wx:key="id">
+        <view class="flow-chip {{flowActiveFeedbackId === item.id ? 'selected' : ''}}" data-id="{{item.id}}" bindtap="chooseFlowFeedbackStudent">{{item.studentName}}</view>
+      </block>
+    </view>
+    <view class="comment-picker" bindtap="openFlowSentencePicker">选句子 ∨</view>
+    <t-textarea t-class="flow-feedback-input" t-class-textarea="flow-feedback-input-field" value="{{flowFeedbacks[flowActiveFeedbackId]}}" bind:change="inputFlowFeedback" placeholder-class="ph" placeholder="写给家长的课后反馈"  />
+    <t-button t-class="button-plain" bind:tap="saveFlowFeedback" theme="default" variant="outline">保存反馈</t-button>
+  </view>
+  <view class="flow-footer">
+    <t-button wx:if="{{flowStep > 1}}" t-class="button-plain" bind:tap="flowPrev" theme="default" variant="outline">上一步</t-button>
+    <t-button wx:if="{{flowStep < 3}}" t-class="button-primary flow-next" bind:tap="flowNext" theme="primary">下一步</t-button>
+    <t-button wx:if="{{flowStep === 3}}" t-class="button-primary flow-next" bind:tap="finishFlow" theme="primary">完成</t-button>
+  </view>
+</view></t-popup>
+<t-popup visible="{{showFlowSentencePicker}}" placement="bottom" bind:visible-change="closeFlowSentencePicker">
+<view class="sheet sentence-sheet" catchtap="noop">
+  <view class="sheet-title">选句子 <text bindtap="closeFlowSentencePicker">×</text></view>
+  <view class="sentence-groups">
+    <block wx:for="{{flowSentenceGroups}}" wx:key="group">
+      <view data-index="{{index}}" bindtap="chooseFlowSentenceGroup"><t-tag theme="{{flowSentenceGroupIndex === index ? 'primary' : 'default'}}" variant="{{flowSentenceGroupIndex === index ? 'light' : 'outline'}}" shape="round">{{item.group}}</t-tag></view>
+    </block>
+  </view>
+  <scroll-view class="sentence-list" scroll-y="true">
+    <block wx:for="{{flowSentenceGroups[flowSentenceGroupIndex].items}}" wx:key="id">
+      <view class="sentence-item" data-id="{{item.id}}" bindtap="chooseFlowSentence">{{item.text}}</view>
+    </block>
+  </scroll-view>
+  <view class="sentence-tip">点一句就填进反馈里，可以连续选多句，选完点右上角 × 回去接着改</view>
+  <t-button t-class="button-primary" bind:tap="closeFlowSentencePicker" theme="primary">选好了</t-button>
+  <t-toast id="t-toast" />
+</view></t-popup>

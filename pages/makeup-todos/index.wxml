@@ -1,0 +1,17 @@
+<view class="page">
+  <view class="heading">补课待办</view>
+  <view class="muted subtitle">近期待补与下学期待补分别提醒</view>
+  <view class="section-title"><text>近期待补</text><text class="muted">{{near.length}} 条</text></view>
+  <t-cell-group wx:for="{{near}}" wx:key="id" t-class="card todo-row" theme="card">
+    <view class="todo-main"><view class="todo-title">{{item.studentName}} <t-tag wx:if="{{subject}}" t-class="pill" theme="primary" variant="light" shape="round" size="small">{{subject}}</t-tag></view><view class="muted">原课日期：{{item.date}}</view><view class="makeup-date">补课日期：{{item.makeupDate}}</view></view>
+    <view class="todo-actions"><t-button wx:if="{{!item.makeupScheduleId}}" data-id="{{item.id}}" bind:tap="goSchedule" t-class="todo-action-btn" theme="default" variant="outline">一键去排补课</t-button><text wx:if="{{item.makeupScheduleId}}" class="scheduled-hint">已排进课表</text><t-button data-id="{{item.id}}" bind:tap="markCompleted" t-class="complete" theme="default" variant="outline">补完</t-button></view>
+  </t-cell-group>
+  <t-empty wx:if="{{!near.length}}" t-class="empty" description="暂无近期待补课程" />
+  <view class="section-title"><text>下学期待补</text><text class="muted">{{nextTerm.length}} 条</text></view>
+  <t-cell-group wx:for="{{nextTerm}}" wx:key="id" t-class="card todo-row" theme="card">
+    <view class="todo-main"><view class="todo-title">{{item.studentName}} <t-tag wx:if="{{subject}}" t-class="pill" theme="primary" variant="light" shape="round" size="small">{{subject}}</t-tag></view><view class="muted">原课日期：{{item.date}}</view><view class="makeup-date">下学期待补</view></view>
+    <view class="todo-actions"><t-button wx:if="{{!item.makeupScheduleId}}" data-id="{{item.id}}" bind:tap="goSchedule" t-class="todo-action-btn" theme="default" variant="outline">一键去排补课</t-button><text wx:if="{{item.makeupScheduleId}}" class="scheduled-hint">已排进课表</text><t-button data-id="{{item.id}}" bind:tap="markCompleted" t-class="complete" theme="default" variant="outline">补完</t-button></view>
+  </t-cell-group>
+  <t-empty wx:if="{{!nextTerm.length}}" t-class="empty" description="暂无下学期待补课程" />
+  <t-toast id="t-toast" />
+</view>

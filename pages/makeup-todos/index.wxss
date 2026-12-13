@@ -1,0 +1,17 @@
+.heading { margin:10rpx 0 8rpx; font-size:38rpx; font-weight:700; }
+.subtitle { margin:0 0 18rpx; }
+.todo-row { padding:26rpx; }
+.todo-main { min-width:0; overflow-wrap:anywhere; line-height:1.8; }
+.todo-title { overflow-wrap:anywhere; font-size:29rpx; font-weight:700; }
+.makeup-date { color:var(--td-brand-color); font-size:24rpx; }
+.todo-actions { display:flex; gap:16rpx; margin-top:18rpx; }
+.todo-actions .todo-action-btn,.todo-actions .complete { flex:1; min-width:0; margin:0; }
+.todo-actions .todo-action-btn { background:var(--td-brand-color); color:var(--td-text-color-anti); }
+.todo-actions .complete { background:var(--td-brand-color-light); color:var(--td-brand-color); }
+.scheduled-hint { color: var(--td-brand-color); font-size: 24rpx; align-self: center; }
+
+@media screen and (max-width: 360px) {
+  .todo-actions { flex-direction:column; align-items:stretch; }
+  .scheduled-hint { align-self:flex-start; }
+  .todo-actions .todo-action-btn,.todo-actions .complete { width:100%; }
+}

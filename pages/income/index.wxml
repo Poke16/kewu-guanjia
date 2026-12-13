@@ -1,0 +1,57 @@
+<view class="page">
+  <view class="heading">收入</view>
+  <view class="muted subtitle">{{monthLabel}} · 收入概览</view>
+  <view class="income-hero">
+    <view class="hero-label">本月总收入</view>
+    <view class="hero-total">¥{{total}}</view>
+    <view class="hero-change">较上月 {{change >= 0 ? '↑' : '↓'}} {{change}}%</view>
+  </view>
+  <view class="income-types">
+    <t-cell-group t-class="type-card" theme="card"><view class="type-icon lesson-icon">课</view><view class="muted">课时收入</view><view class="type-value">¥{{lessonTotal}}</view></t-cell-group>
+  </view>
+  <t-cell-group t-class="card" theme="card">
+    <view class="card-title"><text>近 7 日收入趋势 <text class="muted">金额 / 元</text></text></view>
+    <view class="chart">
+      <view wx:for="{{trend}}" wx:key="label" class="chart-col">
+        <text class="chart-value">{{item.amount || ''}}</text>
+        <view class="bar" style="height:{{item.height}}rpx"></view>
+        <text class="chart-label">{{item.label}}</text>
+      </view>
+    </view>
+    </t-cell-group>
+  <view class="section-title"><text>收入记录</text><text class="muted">{{incomes.length}} 条</text></view>
+  <view class="tabs-safe">
+    <t-tabs theme="tag" value="{{paymentFilter}}" bind:change="choosePaymentFilter">
+      <t-tab-panel label="全部" value="all" />
+      <t-tab-panel label="已收款" value="paid" />
+      <t-tab-panel label="未收款" value="unpaid" />
+    </t-tabs>
+  </view>
+  <t-cell-group wx:for="{{incomes}}" wx:key="id" t-class="card income-row" theme="card">
+    <view class="income-row-head"><text>{{item.studentName || '其他收入'}}</text><text class="{{item.type === 'refund' ? 'refund-label' : (item.paymentStatus === 'unpaid' ? 'unpaid-label' : 'paid-label')}}">{{item.type === 'refund' ? '退款' : (item.paymentStatus === 'unpaid' ? '未收款' : '已收款')}}</text></view>
+    <view class="income-description">{{item.date}} · {{item.type === 'refund' ? '退款，请假退费' : (item.note || (item.type === 'lesson' ? '课时收入' : '收入记录'))}}</view>
+    <view class="income-row-bottom"><text class="income-amount">¥{{item.amount}}</text><view class="income-actions">
+      <t-button wx:if="{{item.type !== 'refund'}}" t-class="button-plain small" data-id="{{item.id}}" bind:tap="togglePayment" theme="default" variant="outline" size="small">{{item.paymentStatus === 'unpaid' ? '标记已收款' : '标记未收款'}}</t-button>
+      <t-button wx:if="{{item.paymentStatus === 'unpaid'}}" t-class="button-plain small urge-button" data-id="{{item.id}}" bind:tap="urgePayment" theme="default" variant="outline" size="small">催费</t-button>
+      <t-button t-class="button-plain small delete-button" data-id="{{item.id}}" bind:tap="deleteIncome" theme="default" variant="outline" size="small">删除</t-button>
+    </view></view>
+  </t-cell-group>
+  <t-empty wx:if="{{!incomes.length}}" t-class="empty" description="当前筛选下没有收入记录" />
+  <t-cell-group t-class="card" theme="card">
+    <view class="section-title"><text>月度对账单</text><t-button t-class="button-plain small" bind:tap="toggleStatement" theme="default" variant="outline" size="small">{{showStatement ? '收起' : '展开'}}</t-button></view>
+    <view wx:if="{{showStatement}}">
+      <td-picker value="{{statementMonth}}" bind:change="chooseStatementMonth" mode="month" format="YYYY-MM"><view class="muted">月份：{{statementMonth}}，点此切换</view></td-picker>
+      <view wx:if="{{statement}}" class="statement">
+        <view class="statement-row"><text>上课节数</text><text>{{statement.lessons}} 节</text></view>
+        <view class="statement-row"><text>总收入</text><text>¥{{statement.total}}</text></view>
+        <view class="statement-title">按学生明细</view>
+        <view wx:for="{{statement.byStudent}}" wx:key="name" class="statement-row"><text>{{item.name}} · {{item.lessons}} 节</text><text>¥{{item.amount}}</text></view>
+        <t-empty wx:if="{{!statement.byStudent.length}}" t-class="empty" description="本月暂无收入记录" />
+        <t-button t-class="button-plain" bind:tap="exportStatement" theme="default" variant="outline">导出对账单 CSV</t-button>
+      </view>
+    </view>
+  </t-cell-group>
+  <t-button t-class="export-button" bind:tap="exportReport" theme="default" variant="outline">导出明细</t-button>
+  <t-dialog id="t-dialog" visible="{{dialogVisible}}" title="{{dialogTitle}}" content="{{dialogContent}}" confirm-btn="{{dialogConfirmBtn}}" cancel-btn="{{dialogCancelBtn}}" bind:confirm="onDialogConfirm" bind:cancel="onDialogCancel" />
+  <t-toast id="t-toast" />
+</view>

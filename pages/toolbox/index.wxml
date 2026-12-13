@@ -1,0 +1,15 @@
+<view class="page">
+  <view class="section-title"><text>教学工具</text></view>
+  <t-cell-group t-class="tool-card card" theme="card">
+    <t-cell title="课表同步" description="{{calendarSynced ? '本周已同步' : '同步本周课程到 iPhone 日历'}}" t-class="tool-entry">
+      <t-button slot="note" t-class="sync-button" theme="{{calendarSynced ? 'default' : 'primary'}}" variant="{{calendarSynced ? 'outline' : 'base'}}" disabled="{{calendarSynced}}" bind:tap="syncCalendar">{{calendarSynced ? '✓ 本周已同步' : '同步课表'}}</t-button>
+    </t-cell>
+    <view class="calendar-limit">课程改期后，已添加的日历事件无法自动删除。</view>
+    <t-cell title="课前提醒" description="{{reminderConfigured ? '固定在开课前 30 分钟提醒老师本人' : '请先在备份与设置填写模板 ID 并配置云环境'}}" t-class="tool-entry">
+      <t-switch slot="note" value="{{reminderEnabled}}" disabled="{{!reminderConfigured}}" bind:change="changeReminder" />
+    </t-cell>
+    <t-cell title="话术模板库" description="管理模板并生成家长话术" arrow t-class="tool-entry" bind:click="openTemplates" />
+    <t-cell title="回收站" description="恢复或彻底删除已移除记录" arrow t-class="tool-entry" bind:click="openRecycleBin" />
+  </t-cell-group>
+  <t-toast id="t-toast" />
+</view>

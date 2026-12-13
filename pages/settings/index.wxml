@@ -1,0 +1,29 @@
+<view class="page">
+  <view class="section-title"><text>老师档案与学科</text></view>
+  <t-cell-group t-class="settings-card card" theme="card">
+    <td-picker range="{{subjectOptions}}" value="{{subjectIndex}}" bind:change="chooseSubject" mode="selector">
+      <view class="form-row"><text>教学学科</text><text class="setting-value">{{subject || '暂不设置'}}</text></view>
+    </td-picker>
+    <view wx:if="{{subjectIndex === subjectOptions.length - 1}}" class="form-row"><text>自定义学科</text><t-input value="{{customSubject}}" bind:change="inputCustomSubject" placeholder-class="ph" placeholder="输入学科名称" t-class="setting-input" t-class-input="setting-input-field" /></view>
+    <view class="form-row"><text>老师称呼</text><t-input value="{{teacherName}}" bind:change="inputTeacherName" placeholder-class="ph" placeholder="老师" t-class="setting-input" t-class-input="setting-input-field" /></view>
+    <view class="form-row"><text>落款</text><t-input value="{{signature}}" bind:change="inputSignature" placeholder-class="ph" placeholder="默认使用老师称呼" t-class="setting-input" t-class-input="setting-input-field" /></view>
+  </t-cell-group>
+  <view class="section-title"><text>数据备份</text></view>
+  <t-cell-group t-class="menu-card" theme="card">
+      <t-cell title="导出全部数据" arrow bind:click="exportBackup"><t-icon slot="left-icon" name="file-export" size="48rpx" /></t-cell>
+      <t-cell title="从备份文件恢复导入" arrow bind:click="importBackup"><t-icon slot="left-icon" name="file-import" size="48rpx" /></t-cell>
+    <view class="cloud-hint">{{cloudStatus}}</view>
+  </t-cell-group>
+  <view class="section-title"><text>云开发与提醒设置</text></view>
+  <t-cell-group t-class="settings-card card" theme="card">
+    <view class="setting-tip">云端多用户隔离尚未完成，请保持云环境 ID 为空并使用本地模式。</view>
+    <view class="form-row"><text>云环境 ID</text><t-input value="{{cloudEnvId}}" bind:change="inputCloudEnv" placeholder-class="ph" placeholder="留空表示纯本地" t-class="setting-input" t-class-input="setting-input-field" /></view>
+    <view class="form-row"><text>明日课程模板 ID</text><t-input value="{{tomorrowTemplateId}}" bind:change="inputTomorrowTemplate" placeholder-class="ph" placeholder="订阅消息模板 ID" t-class="setting-input" t-class-input="setting-input-field" /></view>
+    <view class="form-row"><text>续费到期模板 ID</text><t-input value="{{renewalTemplateId}}" bind:change="inputRenewalTemplate" placeholder-class="ph" placeholder="订阅消息模板 ID" t-class="setting-input" t-class-input="setting-input-field" /></view>
+    <view class="form-row"><text>课前提醒模板 ID</text><t-input value="{{classReminderTemplateId}}" bind:change="inputClassReminderTemplate" placeholder-class="ph" placeholder="留空表示未配置" t-class="setting-input" t-class-input="setting-input-field" /></view>
+    <view class="setting-tip">课前提醒固定在开课前 30 分钟；实际推送需配置模板 ID、云环境并部署提醒云函数。</view>
+    <t-button t-class="save-button" size="small" bind:tap="saveSettings" theme="primary">保存全部设置</t-button>
+  </t-cell-group>
+  <t-dialog id="t-dialog" visible="{{dialogVisible}}" title="{{dialogTitle}}" content="{{dialogContent}}" confirm-btn="{{dialogConfirmBtn}}" cancel-btn="{{dialogCancelBtn}}" bind:confirm="onDialogConfirm" bind:cancel="onDialogCancel" />
+  <t-toast id="t-toast" />
+</view>

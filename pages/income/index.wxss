@@ -1,0 +1,45 @@
+.heading { margin:10rpx 0 8rpx; font-size:38rpx; font-weight:700; }
+.subtitle { margin:0 0 24rpx; }
+.tabs-safe { box-sizing:border-box; min-width:0; margin:0 -24rpx; padding:0 24rpx; }
+.income-hero { padding:34rpx; border-radius:26rpx; background:linear-gradient(125deg,var(--td-brand-color),var(--td-brand-color-active)); color:var(--td-text-color-anti); }
+.hero-label { color:var(--td-text-color-anti); font-size:24rpx; }
+.hero-total { overflow-wrap:anywhere; margin:18rpx 0; font-size:58rpx; font-weight:700; }
+.hero-change { display:inline-block; padding:8rpx 15rpx; border-radius:99rpx; background:var(--td-text-color-anti); color:var(--td-success-color); font-size:21rpx; }
+.income-types { display:flex; gap:18rpx; margin:20rpx 0; }
+.type-card { flex:1; min-width:0; padding:23rpx; border-radius:22rpx; background:var(--td-bg-color-container); }
+.type-icon { width:52rpx; height:52rpx; display:flex; align-items:center; justify-content:center; margin-bottom:18rpx; border-radius:16rpx; font-size:26rpx; }
+.lesson-icon { background:var(--td-brand-color-light); color:var(--td-brand-color); }
+.type-value { overflow-wrap:anywhere; margin-top:12rpx; font-size:32rpx; font-weight:700; }
+.card-title { display:flex; justify-content:space-between; margin-bottom:24rpx; font-size:28rpx; font-weight:700; }
+.card-title .muted { font-weight:400; }
+.chart { display:flex; align-items:flex-end; justify-content:space-around; height:220rpx; padding-top:10rpx; }
+.chart-col { display:flex; flex:1; align-items:center; justify-content:flex-end; flex-direction:column; height:100%; min-width:0; }
+.chart-value { max-width:100%; min-height:30rpx; color:var(--td-text-color-secondary); font-size:24rpx; text-align:center; overflow-wrap:anywhere; }
+.bar { width:34rpx; min-height:8rpx; margin:7rpx 0 10rpx; border-radius:10rpx 10rpx 4rpx 4rpx; background:linear-gradient(var(--td-brand-color),var(--td-brand-color)); }
+.chart-label { color:var(--td-text-color-secondary); font-size:24rpx; }
+.income-row { padding:24rpx; }
+.income-row-head { display:flex; align-items:center; justify-content:space-between; }
+.income-row-head { flex-wrap:wrap; gap:8rpx; font-size:27rpx; font-weight:600; }
+.income-description { margin:13rpx 0; color:var(--td-text-color-secondary); font-size:22rpx; }
+.paid-label { color:var(--td-brand-color); font-size:21rpx; }
+.unpaid-label, .delete-button { color:var(--td-error-color); font-size:21rpx; }
+.income-amount { flex:none; overflow-wrap:anywhere; font-size:28rpx; font-weight:700; }
+.income-actions { display:flex; flex-wrap:wrap; gap:8rpx; }
+.income-actions .small { max-width:100%; padding:0 12rpx; font-size:20rpx; }
+.urge-button { color:var(--td-warning-color); }
+.empty { padding:40rpx 0; color:var(--td-text-color-secondary); text-align:center; }
+.export-button { height:82rpx; margin:8rpx 24rpx 24rpx; border:1rpx solid var(--td-border-level-2-color); border-radius:17rpx; background:var(--td-bg-color-container); color:var(--td-brand-color); font-size:26rpx; }
+.export-button::after { border:0; }
+.statement { margin-top: 8rpx; }
+.statement-row { display:flex; justify-content:space-between; align-items:center; gap:12rpx; padding:14rpx 0; font-size:28rpx; color:var(--td-text-color-primary); border-bottom:1rpx solid var(--td-border-level-1-color); }
+.statement-row > text:first-child { flex:1; min-width:0; overflow-wrap:anywhere; }
+.statement-row > text:last-child { flex:none; }
+.statement-row:last-child { border-bottom: none; }
+.statement-title { font-size: 28rpx; font-weight: 600; color: var(--td-text-color-primary); margin: 24rpx 0 8rpx; }
+.small { font-size:24rpx; color:var(--td-text-color-secondary); }
+.income-actions .button-plain { margin-top: 8rpx; }
+@media screen and (max-width: 360px) {
+  .income-types { flex-direction:column; }
+  .income-actions { flex-direction:column; align-items:stretch; }
+  .income-actions .small { width:100%; }
+}

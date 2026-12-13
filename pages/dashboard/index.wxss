@@ -1,0 +1,14 @@
+.container { padding: 24rpx 24rpx 40rpx; background: var(--td-bg-color-page); min-height: 100vh; }
+.page-title { font-size: 40rpx; font-weight: 700; color: var(--td-text-color-primary); margin: 12rpx 0 20rpx; }
+.month-row { margin-bottom: 24rpx; }
+.month-picker { display: inline-flex; align-items: center; padding: 14rpx 24rpx; background: var(--td-bg-color-container); border: 1rpx solid var(--td-border-level-2-color); border-radius: 999rpx; color: var(--td-brand-color); font-size: 28rpx; font-weight: 600; }
+.stat-grid { display: flex; flex-wrap: wrap; gap: 20rpx; margin-bottom: 24rpx; }
+.stat-card { flex:1 1 30%; min-width:0; background:var(--td-brand-color-light); border-radius:20rpx; padding:28rpx 20rpx; text-align:center; }
+.stat-num { display:block; overflow-wrap:anywhere; font-size:52rpx; font-weight:700; color:var(--td-brand-color); line-height:1.2; }
+.stat-label { display: block; margin-top: 8rpx; font-size: 24rpx; color: var(--td-text-color-secondary); }
+.card { background:var(--td-bg-color-container); border-radius:20rpx; padding:28rpx; margin-bottom:24rpx; }
+.section-title { font-size:30rpx; font-weight:600; color:var(--td-text-color-primary); margin-bottom:16rpx; }
+.statement-row { display:flex; justify-content:space-between; gap:12rpx; }
+.statement-row text:first-child { flex:1; min-width:0; overflow-wrap:anywhere; }
+.statement-row text:last-child { flex:none; }
+.empty { text-align: center; color: var(--td-text-color-secondary); font-size: 28rpx; padding: 80rpx 0; }

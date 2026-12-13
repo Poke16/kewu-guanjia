@@ -1,0 +1,86 @@
+<view class="page">
+  <view class="brand-title">课务管家</view>
+  <view class="welcome">
+    <view>
+      <view class="hello">{{teacherName}}，今天也要元气满满</view>
+      <view class="date">{{dateLabel}} · 课程管理工作台</view>
+    </view>
+  </view>
+
+  <view class="summary">
+    <view class="summary-main">
+      <view class="summary-label">今日课程</view>
+      <view class="summary-value">{{todayCount}}<text class="summary-unit">节</text></view>
+      <view class="summary-next" wx:if="{{nextLesson}}">下一节 {{nextLesson.start}} · {{nextLesson.displayNames}}<t-tag wx:if="{{nextLesson.groupLabel !== '一对一'}}" t-class="pill group-pill" theme="primary" variant="light" shape="round" size="small">{{nextLesson.groupLabel}}</t-tag></view>
+      <view class="summary-next" wx:elif="{{todayCount === 0}}">今日没有课</view>
+      <view class="summary-next" wx:else>今日课程已全部完成</view>
+    </view>
+    <view class="summary-side">
+      <view class="mini-stat"><text class="mini-value">{{activeCount}}</text><text class="mini-label">在读学生</text></view>
+    </view>
+  </view>
+
+  <view bindtap="openMakeupTodos">
+    <t-cell-group t-class="card makeup-reminder" theme="card">
+          <view class="renewal-heading">
+            <text>补课待办</text>
+            <text class="renewal-count {{makeupNearCount ? 'renewal-count-alert' : 'renewal-count-quiet'}}">近期待补 {{makeupNearCount}} 节</text>
+            <view class="more">查看 ></view>
+          </view>
+          <view class="muted">下学期还有 {{makeupNextCount}} 节，不急，到期再提醒</view>
+    </t-cell-group>
+  </view>
+
+  <t-cell-group t-class="card tomorrow-card" theme="card">
+  <view class="tomorrow-heading"><text>明日课程</text><text class="muted">{{tomorrowDate}} · {{tomorrow.length}} 节</text></view>
+  <block wx:if="{{tomorrow.length}}">
+    <view wx:for="{{tomorrow}}" wx:key="id" class="schedule-row"><view class="schedule-time">{{item.start}} - {{item.end}}</view><view class="schedule-main"><text>{{item.displayNames}}</text><t-tag t-class="pill group-pill" theme="primary" variant="light" shape="round" size="small">{{item.groupLabel}}</t-tag><text class="muted">{{item.topic}}</text></view></view>
+  </block>
+  <t-empty wx:else t-class="empty" description="明天暂无课程安排" />
+  <t-button t-class="button-plain" bind:tap="copyTomorrowMessage" theme="default" variant="outline">模板</t-button>
+</t-cell-group>
+<t-cell-group wx:if="{{renewals.length}}" t-class="renewal-card" theme="card">
+    <view class="renewal-heading"><text>续费提醒</text><text class="renewal-count">{{renewals.length}} 位待续费</text></view>
+    <view wx:for="{{renewals}}" wx:key="id" class="renewal-row" data-id="{{item.id}}" bindtap="openRenewal">
+      <t-avatar t-class="renewal-dot" size="58rpx">{{item.initial}}</t-avatar>
+      <view class="renewal-name">{{item.name}}<text class="muted"> · {{item.grade}}</text></view>
+      <t-tag theme="danger" variant="light" size="small">剩余 {{item.remaining}} 节 ›</t-tag>
+    </view>
+  </t-cell-group>
+
+  <t-cell-group wx:if="{{expiring.length}}" t-class="card expiring-card" theme="card">
+  <view class="renewal-heading"><text>即将耗完</text><text class="renewal-count">{{expiring.length}} 位</text></view>
+  <view wx:for="{{expiring}}" wx:key="id" class="renewal-row" data-id="{{item.id}}" bindtap="openRenewal">
+    <t-avatar t-class="renewal-dot" size="58rpx">{{item.initial}}</t-avatar>
+    <view class="renewal-name">{{item.name}}<text class="muted"> · {{item.grade}}</text></view>
+    <t-tag theme="{{item.forecast.level === 'red' ? 'danger' : 'warning'}}" variant="light" size="small">{{item.forecastText}}</t-tag>
+  </view>
+</t-cell-group>
+<view class="section-title"><text>今日安排</text><t-button t-class="more" theme="default" variant="text" bind:tap="goSchedule">查看排课 ›</t-button></view>
+  <t-cell-group wx:if="{{schedules.length}}" t-class="card" theme="card">
+    <view wx:for="{{schedules}}" wx:key="id" class="schedule-row">
+      <view class="time">{{item.start}}<text>{{item.end}}</text></view>
+      <view class="timeline"></view>
+    <view class="schedule-info"><view>{{item.displayNames}} <t-tag wx:if="{{subject}}" t-class="pill" theme="primary" variant="light" shape="round" size="small">{{subject}}</t-tag><t-tag t-class="pill group-pill" theme="primary" variant="light" shape="round" size="small">{{item.groupLabel}}</t-tag></view><view class="muted">{{item.topic || '课程'}}</view></view>
+    <view class="schedule-price">¥{{item.displayPrice}}</view>
+    </view>
+  </t-cell-group>
+  <t-empty wx:else t-class="empty" description="今天暂时没有课程安排" />
+
+  <view class="section-title"><text>最近课程</text><t-button t-class="more" theme="default" variant="text" bind:tap="goRecords">全部记录 ›</t-button></view>
+  <t-cell-group t-class="card" theme="card">
+    <view wx:for="{{recentLessons}}" wx:key="id" class="lesson-row">
+      <t-avatar t-class="lesson-avatar" size="64rpx" shape="round">{{item.initial}}</t-avatar>
+      <view class="lesson-info"><view>{{item.studentName}} <t-tag wx:if="{{subject}}" t-class="pill" theme="primary" variant="light" shape="round" size="small">{{subject}}</t-tag></view><view class="muted">{{item.date}} · {{item.topic}}</view></view>
+      <view class="lesson-amount">¥{{item.amount}}</view>
+    </view>
+  </t-cell-group>
+  <t-cell-group t-class="quick-actions card" theme="card">
+    <t-grid column="4" border="{{false}}">
+      <t-grid-item icon="add" text="添加学生" bind:click="goStudents" />
+      <t-grid-item icon="calendar" text="安排课程" bind:click="goSchedule" />
+      <t-grid-item icon="file-paste" text="课程记录" bind:click="goRecords" />
+      <t-grid-item icon="chart-bar" text="学期看板" bind:click="openDashboard" />
+    </t-grid>
+  </t-cell-group>
+</view>

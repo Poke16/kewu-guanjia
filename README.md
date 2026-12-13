@@ -30,7 +30,11 @@
 <td align="center"><img src="docs/images/preview-income.png" width="220" alt="收入"><br><strong>收入</strong><br>本月总收入、近 7 日收入趋势与逐笔记录，收款状态清清楚楚。</td>
 <td align="center"><img src="docs/images/preview-profile.png" width="220" alt="我的"><br><strong>我的</strong><br>教学管理入口汇总：工具箱、课程记录、补课待办与备份设置。</td>
 </tr>
-</table>
+  <tr>
+        <td align="center"><img src="docs/images/preview-home-full.png" width="220" alt="首页 · 今日安排"><br><strong>首页 · 今日安排</strong><br>今日课程完成后状态一目了然，今日安排、最近课程与添加学生、安排课程等快捷入口都在首页。</td>
+        <td align="center"><img src="docs/images/preview-student-new.png" width="220" alt="新增学生"><br><strong>新增学生</strong><br>姓名与年级是核心项，其余均为选填，学习标签可多选，录入一名学生只需片刻。</td>
+    
+  </tr></table>
 
 ## 快速开始
 
